@@ -36,7 +36,6 @@ export function CheckoutView() {
     subtotal >= FREE_CRATE_THRESHOLD ? 'crate' : 'standard'
   );
 
-  // Payment fields following Modern Web Guidance autofill-payment-form
   const [ccName, setCcName] = useState('');
   const [ccNumber, setCcNumber] = useState('');
   const [ccExp, setCcExp] = useState('');
@@ -89,45 +88,44 @@ export function CheckoutView() {
     }, 450);
   };
 
-  // Order Confirmation & Collectible Certificate of Authenticity State
   if (lastOrder && cart.length === 0) {
     return (
-      <div data-agent="order-confirmation" className="min-h-[100dvh] pt-28 pb-24">
+      <div data-agent="order-confirmation" className="min-h-[100dvh] bg-[#F6F5F0] pt-28 pb-24 text-[#121215]">
         <div className="mx-auto max-w-3xl px-4 md:px-8">
-          <div className="overflow-hidden rounded-[36px] border border-[#C4F53A]/45 bg-[#131317] p-8 shadow-[0_24px_80px_rgba(196,245,58,0.12)] sm:p-12">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#C4F53A] px-4 py-1.5 font-mono-label text-xs font-bold text-[#0A0A0C]">
+          <div className="overflow-hidden rounded-[36px] border border-[#1F44D8]/30 bg-white p-8 shadow-[0_24px_64px_rgba(31,68,216,0.12)] sm:p-12">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#121215]/10 pb-6">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#1F44D8] px-4 py-1.5 font-mono-label text-xs font-bold text-white">
                 <CheckCircle weight="fill" className="h-4 w-4" />
                 <span>ACQUISITION CONFIRMED · {lastOrder.orderNumber}</span>
               </div>
-              <span className="font-mono-label text-xs text-[#9E9A91]">{lastOrder.createdAt}</span>
+              <span className="font-mono-label text-xs text-[#5A5852]">{lastOrder.createdAt}</span>
             </div>
 
             <h1
               id="view-heading"
               tabIndex={-1}
-              className="mt-6 font-display text-3xl font-extrabold tracking-tight text-[#F4F2EC] focus:outline-none sm:text-5xl"
+              className="mt-6 font-display text-3xl font-extrabold tracking-tight text-[#121215] focus:outline-none sm:text-5xl"
             >
               Welcome to the Bacich Archive, {lastOrder.collectorName}.
             </h1>
-            <p className="mt-3 text-base text-[#9E9A91]">
+            <p className="mt-3 text-base text-[#5A5852]">
               David&apos;s studio team is preparing your custom crate and hand-signing your holographic Certificate of Authenticity. Dispatch confirmation has been sent to{' '}
-              <strong className="text-[#F4F2EC]">{lastOrder.email}</strong>.
+              <strong className="text-[#121215]">{lastOrder.email}</strong>.
             </p>
 
             {/* Digital Certificate of Authenticity Preview Stub */}
-            <div className="mt-8 rounded-3xl border border-dashed border-[#C4F53A]/50 bg-[#0A0A0C] p-6">
+            <div className="mt-8 rounded-3xl border border-dashed border-[#1F44D8]/40 bg-[#F6F5F0] p-6">
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2 font-mono-label text-xs font-bold text-[#C4F53A]">
+                <span className="flex items-center gap-2 font-mono-label text-xs font-bold text-[#1F44D8]">
                   <SealCheck weight="fill" className="h-5 w-5" />
                   STUDIO CERTIFICATE OF AUTHENTICITY
                 </span>
-                <span className="font-mono-label text-[11px] text-[#9E9A91]">
+                <span className="font-mono-label text-[11px] text-[#5A5852]">
                   ARCHIVE #{lastOrder.orderNumber}
                 </span>
               </div>
 
-              <ul className="mt-4 divide-y divide-white/10">
+              <ul className="mt-4 divide-y border-[#121215]/10 divide-[#121215]/10">
                 {lastOrder.items.map((item) => (
                   <li key={item.key} className="flex items-center justify-between py-3 text-sm">
                     <div className="flex items-center gap-3">
@@ -137,24 +135,24 @@ export function CheckoutView() {
                         className="h-12 w-12 rounded-xl object-cover"
                       />
                       <div>
-                        <p className="font-display font-bold text-[#F4F2EC]">
+                        <p className="font-display font-bold text-[#121215]">
                           {item.product.title} (x{item.quantity})
                         </p>
-                        <p className="text-xs text-[#9E9A91]">
+                        <p className="text-xs text-[#5A5852]">
                           {item.editionLabel} · {item.frameLabel}
                         </p>
                       </div>
                     </div>
-                    <span className="font-mono-label font-bold text-[#F4F2EC]">
+                    <span className="font-mono-label font-bold text-[#121215]">
                       ${(item.unitPrice * item.quantity).toLocaleString()}
                     </span>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4 text-xs text-[#9E9A91]">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[#121215]/10 pt-4 text-xs text-[#5A5852]">
                 <span>Destination: {lastOrder.shippingAddress}</span>
-                <span className="font-mono-label text-base font-bold text-[#C4F53A]">
+                <span className="font-mono-label text-base font-bold text-[#1F44D8]">
                   Total Paid: ${lastOrder.total.toLocaleString()}
                 </span>
               </div>
@@ -167,7 +165,7 @@ export function CheckoutView() {
                   sfxBoop();
                   navigate({ name: 'home' });
                 }}
-                className="rounded-full bg-[#C4F53A] px-7 py-3.5 text-sm font-bold text-[#0A0A0C] transition hover:bg-[#d2ff59]"
+                className="rounded-full bg-[#1F44D8] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#1836B2]"
               >
                 Return to Flagship Atelier
               </button>
@@ -177,7 +175,7 @@ export function CheckoutView() {
                   sfxBoop();
                   navigate({ name: 'shop', filterStyle: 'all' });
                 }}
-                className="rounded-full border border-white/20 bg-[#1C1C22] px-7 py-3.5 text-sm font-semibold text-[#F4F2EC] hover:border-white/40"
+                className="rounded-full border border-[#121215]/15 bg-[#F6F5F0] px-7 py-3.5 text-sm font-semibold text-[#121215] hover:border-[#121215]/35"
               >
                 Continue Collecting
               </button>
@@ -189,17 +187,17 @@ export function CheckoutView() {
   }
 
   return (
-    <div data-agent="checkout-page" className="min-h-[100dvh] pt-28 pb-24">
+    <div data-agent="checkout-page" className="min-h-[100dvh] bg-[#F6F5F0] pt-28 pb-24 text-[#121215]">
       <div className="mx-auto max-w-[1400px] px-4 md:px-8">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#121215]/10 pb-6">
           <div>
-            <p className="font-mono-label text-xs tracking-[0.2em] text-[#C4F53A] uppercase">
+            <p className="font-mono-label text-xs font-bold tracking-[0.2em] text-[#1F44D8] uppercase">
               STEP 2 OF 2 · ENCRYPTED STUDIO ACQUISITION
             </p>
             <h1
               id="view-heading"
               tabIndex={-1}
-              className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#F4F2EC] focus:outline-none sm:text-5xl"
+              className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#121215] focus:outline-none sm:text-5xl"
             >
               Collector Checkout.
             </h1>
@@ -208,7 +206,7 @@ export function CheckoutView() {
           <button
             type="button"
             onClick={() => navigate({ name: 'cart' })}
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#131317] px-4 py-2 text-xs font-semibold text-[#F4F2EC] hover:border-[#C4F53A]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#121215]/12 bg-white px-4 py-2 text-xs font-semibold text-[#121215] shadow-xs hover:border-[#1F44D8]"
           >
             <ArrowLeft weight="bold" className="h-4 w-4" />
             <span>Back to Collector Bag</span>
@@ -216,15 +214,15 @@ export function CheckoutView() {
         </div>
 
         {cart.length === 0 ? (
-          <div className="rounded-[32px] border border-white/12 bg-[#131317] p-12 text-center">
-            <Sparkle weight="duotone" className="mx-auto h-10 w-10 text-[#C4F53A]" />
-            <h2 className="mt-4 font-display text-2xl font-bold text-[#F4F2EC]">
+          <div className="rounded-[32px] border border-[#121215]/10 bg-white p-12 text-center shadow-xs">
+            <Sparkle weight="duotone" className="mx-auto h-10 w-10 text-[#1F44D8]" />
+            <h2 className="mt-4 font-display text-2xl font-bold text-[#121215]">
               No artworks in your Collector Bag yet
             </h2>
             <button
               type="button"
               onClick={() => navigate({ name: 'shop', filterStyle: 'all' })}
-              className="mt-6 rounded-full bg-[#C4F53A] px-6 py-3 text-xs font-bold text-[#0A0A0C]"
+              className="mt-6 rounded-full bg-[#1F44D8] px-6 py-3 text-xs font-bold text-white"
             >
               Browse Artworks
             </button>
@@ -236,24 +234,23 @@ export function CheckoutView() {
               {/* 1. Collector Identity & Delivery Address */}
               <section
                 aria-labelledby="shipping-section-heading"
-                className="rounded-[32px] border border-white/12 bg-[#131317] p-6 sm:p-8"
+                className="rounded-[32px] border border-[#121215]/10 bg-white p-6 shadow-xs sm:p-8"
               >
                 <h2
                   id="shipping-section-heading"
-                  className="font-display text-2xl font-bold text-[#F4F2EC]"
+                  className="font-display text-2xl font-bold text-[#121215]"
                 >
                   1. Collector &amp; Crate Destination
                 </h2>
-                <p className="mt-1 text-xs text-[#9E9A91]">
+                <p className="mt-1 text-xs text-[#5A5852]">
                   Your name below will also be inscribed in the David Bacich Studio Provenance Ledger.
                 </p>
 
                 <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  {/* Single Full Name input per Modern Web Guidance autofill-address-form */}
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="collector-fullname"
-                      className="block text-xs font-semibold text-[#F4F2EC]"
+                      className="block text-xs font-semibold text-[#121215]"
                     >
                       Collector Full Name
                     </label>
@@ -267,14 +264,14 @@ export function CheckoutView() {
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Alex Rivera"
-                      className="mt-2 w-full rounded-2xl border border-white/15 bg-[#1C1C22] px-4 py-3 text-sm text-[#F4F2EC] placeholder:text-[#9E9A91]/60 focus:border-[#C4F53A] focus:outline-none"
+                      className="mt-2 w-full rounded-2xl border border-[#121215]/15 bg-[#F6F5F0] px-4 py-3 text-sm text-[#121215] placeholder:text-[#5A5852]/65 focus:border-[#1F44D8] focus:bg-white focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="collector-email"
-                      className="block text-xs font-semibold text-[#F4F2EC]"
+                      className="block text-xs font-semibold text-[#121215]"
                     >
                       Email for COA &amp; Tracking
                     </label>
@@ -288,14 +285,14 @@ export function CheckoutView() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="alex@studio.com"
-                      className="mt-2 w-full rounded-2xl border border-white/15 bg-[#1C1C22] px-4 py-3 text-sm text-[#F4F2EC] placeholder:text-[#9E9A91]/60 focus:border-[#C4F53A] focus:outline-none"
+                      className="mt-2 w-full rounded-2xl border border-[#121215]/15 bg-[#F6F5F0] px-4 py-3 text-sm text-[#121215] placeholder:text-[#5A5852]/65 focus:border-[#1F44D8] focus:bg-white focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="collector-phone"
-                      className="block text-xs font-semibold text-[#F4F2EC]"
+                      className="block text-xs font-semibold text-[#121215]"
                     >
                       Courier Phone (Optional)
                     </label>
@@ -308,15 +305,14 @@ export function CheckoutView() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+1 917 555 0148"
-                      className="mt-2 w-full rounded-2xl border border-white/15 bg-[#1C1C22] px-4 py-3 text-sm text-[#F4F2EC] placeholder:text-[#9E9A91]/60 focus:border-[#C4F53A] focus:outline-none"
+                      className="mt-2 w-full rounded-2xl border border-[#121215]/15 bg-[#F6F5F0] px-4 py-3 text-sm text-[#121215] placeholder:text-[#5A5852]/65 focus:border-[#1F44D8] focus:bg-white focus:outline-none"
                     />
                   </div>
 
-                  {/* Single flexible textarea for international street addresses per autofill-address-form */}
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="shipping-street"
-                      className="block text-xs font-semibold text-[#F4F2EC]"
+                      className="block text-xs font-semibold text-[#121215]"
                     >
                       Delivery Street Address (Loft, Apt, Suite, Floor)
                     </label>
@@ -329,14 +325,14 @@ export function CheckoutView() {
                       value={streetAddress}
                       onChange={(e) => setStreetAddress(e.target.value)}
                       placeholder="412 Mercer St, Loft 4B"
-                      className="mt-2 w-full rounded-2xl border border-white/15 bg-[#1C1C22] px-4 py-3 text-sm text-[#F4F2EC] placeholder:text-[#9E9A91]/60 focus:border-[#C4F53A] focus:outline-none"
+                      className="mt-2 w-full rounded-2xl border border-[#121215]/15 bg-[#F6F5F0] px-4 py-3 text-sm text-[#121215] placeholder:text-[#5A5852]/65 focus:border-[#1F44D8] focus:bg-white focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="shipping-city"
-                      className="block text-xs font-semibold text-[#F4F2EC]"
+                      className="block text-xs font-semibold text-[#121215]"
                     >
                       City
                     </label>
@@ -350,14 +346,14 @@ export function CheckoutView() {
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
                       placeholder="New York"
-                      className="mt-2 w-full rounded-2xl border border-white/15 bg-[#1C1C22] px-4 py-3 text-sm text-[#F4F2EC] placeholder:text-[#9E9A91]/60 focus:border-[#C4F53A] focus:outline-none"
+                      className="mt-2 w-full rounded-2xl border border-[#121215]/15 bg-[#F6F5F0] px-4 py-3 text-sm text-[#121215] placeholder:text-[#5A5852]/65 focus:border-[#1F44D8] focus:bg-white focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="shipping-postal"
-                      className="block text-xs font-semibold text-[#F4F2EC]"
+                      className="block text-xs font-semibold text-[#121215]"
                     >
                       Postal / ZIP Code
                     </label>
@@ -371,14 +367,14 @@ export function CheckoutView() {
                       value={postalCode}
                       onChange={(e) => setPostalCode(e.target.value)}
                       placeholder="10013"
-                      className="mt-2 w-full rounded-2xl border border-white/15 bg-[#1C1C22] px-4 py-3 text-sm text-[#F4F2EC] placeholder:text-[#9E9A91]/60 focus:border-[#C4F53A] focus:outline-none"
+                      className="mt-2 w-full rounded-2xl border border-[#121215]/15 bg-[#F6F5F0] px-4 py-3 text-sm text-[#121215] placeholder:text-[#5A5852]/65 focus:border-[#1F44D8] focus:bg-white focus:outline-none"
                     />
                   </div>
 
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="shipping-country"
-                      className="block text-xs font-semibold text-[#F4F2EC]"
+                      className="block text-xs font-semibold text-[#121215]"
                     >
                       Country / Region
                     </label>
@@ -390,19 +386,18 @@ export function CheckoutView() {
                       required
                       value={country}
                       onChange={(e) => setCountry(e.target.value)}
-                      className="mt-2 w-full rounded-2xl border border-white/15 bg-[#1C1C22] px-4 py-3 text-sm text-[#F4F2EC] focus:border-[#C4F53A] focus:outline-none"
+                      className="mt-2 w-full rounded-2xl border border-[#121215]/15 bg-[#F6F5F0] px-4 py-3 text-sm text-[#121215] focus:border-[#1F44D8] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
 
-                {/* Optional separate billing address toggle */}
-                <div className="mt-5 border-t border-white/10 pt-4">
-                  <label className="inline-flex cursor-pointer items-center gap-2.5 text-xs text-[#F4F2EC]/85">
+                <div className="mt-5 border-t border-[#121215]/10 pt-4">
+                  <label className="inline-flex cursor-pointer items-center gap-2.5 text-xs text-[#121215]/85">
                     <input
                       type="checkbox"
                       checked={!billingDifferent}
                       onChange={(e) => setBillingDifferent(!e.target.checked)}
-                      className="h-4 w-4 accent-[#C4F53A]"
+                      className="h-4 w-4 accent-[#1F44D8]"
                     />
                     <span>Billing address matches crate delivery address</span>
                   </label>
@@ -411,7 +406,7 @@ export function CheckoutView() {
                     <div className="mt-4">
                       <label
                         htmlFor="billing-street"
-                        className="block text-xs font-semibold text-[#F4F2EC]"
+                        className="block text-xs font-semibold text-[#121215]"
                       >
                         Billing Address
                       </label>
@@ -423,7 +418,7 @@ export function CheckoutView() {
                         required={billingDifferent}
                         value={billingAddress}
                         onChange={(e) => setBillingAddress(e.target.value)}
-                        className="mt-2 w-full rounded-2xl border border-white/15 bg-[#1C1C22] px-4 py-3 text-sm text-[#F4F2EC] focus:border-[#C4F53A] focus:outline-none"
+                        className="mt-2 w-full rounded-2xl border border-[#121215]/15 bg-[#F6F5F0] px-4 py-3 text-sm text-[#121215] focus:border-[#1F44D8] focus:bg-white focus:outline-none"
                       />
                     </div>
                   )}
@@ -433,11 +428,11 @@ export function CheckoutView() {
               {/* 2. Art Transit Method */}
               <section
                 aria-labelledby="transit-section-heading"
-                className="rounded-[32px] border border-white/12 bg-[#131317] p-6 sm:p-8"
+                className="rounded-[32px] border border-[#121215]/10 bg-white p-6 shadow-xs sm:p-8"
               >
                 <h2
                   id="transit-section-heading"
-                  className="font-display text-2xl font-bold text-[#F4F2EC]"
+                  className="font-display text-2xl font-bold text-[#121215]"
                 >
                   2. Art Handling &amp; Transit
                 </h2>
@@ -450,20 +445,20 @@ export function CheckoutView() {
                     }}
                     className={`flex flex-col justify-between rounded-2xl border p-4 text-left transition ${
                       shippingMethod === 'standard'
-                        ? 'border-[#C4F53A] bg-[#C4F53A]/10'
-                        : 'border-white/12 bg-[#1C1C22]'
+                        ? 'border-[#1F44D8] bg-[#1F44D8]/8'
+                        : 'border-[#121215]/12 bg-[#F6F5F0]'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-display text-sm font-bold text-[#F4F2EC]">
+                      <span className="font-display text-sm font-bold text-[#121215]">
                         Insured Studio Cylinder
                       </span>
-                      <Package weight="duotone" className="h-5 w-5 text-[#C4F53A]" />
+                      <Package weight="duotone" className="h-5 w-5 text-[#1F44D8]" />
                     </div>
-                    <p className="mt-1 text-xs text-[#9E9A91]">
+                    <p className="mt-1 text-xs text-[#5A5852]">
                       5 to 7 business days · Full damage &amp; loss protection
                     </p>
-                    <span className="mt-3 font-mono-label text-xs font-bold text-[#C4F53A]">
+                    <span className="mt-3 font-mono-label text-xs font-bold text-[#1F44D8]">
                       {subtotal >= FREE_CRATE_THRESHOLD ? 'FREE' : '$25'}
                     </span>
                   </button>
@@ -476,46 +471,46 @@ export function CheckoutView() {
                     }}
                     className={`flex flex-col justify-between rounded-2xl border p-4 text-left transition ${
                       shippingMethod === 'crate'
-                        ? 'border-[#C4F53A] bg-[#C4F53A]/10'
-                        : 'border-white/12 bg-[#1C1C22]'
+                        ? 'border-[#1F44D8] bg-[#1F44D8]/8'
+                        : 'border-[#121215]/12 bg-[#F6F5F0]'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-display text-sm font-bold text-[#F4F2EC]">
+                      <span className="font-display text-sm font-bold text-[#121215]">
                         White-Glove Wood Crate
                       </span>
-                      <SealCheck weight="fill" className="h-5 w-5 text-[#C4F53A]" />
+                      <SealCheck weight="fill" className="h-5 w-5 text-[#1F44D8]" />
                     </div>
-                    <p className="mt-1 text-xs text-[#9E9A91]">
+                    <p className="mt-1 text-xs text-[#5A5852]">
                       Priority 2 to 4 day art courier · Foam-lined timber box
                     </p>
-                    <span className="mt-3 font-mono-label text-xs font-bold text-[#C4F53A]">
+                    <span className="mt-3 font-mono-label text-xs font-bold text-[#1F44D8]">
                       {subtotal >= FREE_CRATE_THRESHOLD ? 'FREE (UNLOCKED)' : '$65'}
                     </span>
                   </button>
                 </div>
               </section>
 
-              {/* 3. Payment Card Details (Modern Web Guidance autofill-payment-form compliant) */}
+              {/* 3. Payment Card Details */}
               <section
                 aria-labelledby="payment-section-heading"
-                className="rounded-[32px] border border-white/12 bg-[#131317] p-6 sm:p-8"
+                className="rounded-[32px] border border-[#121215]/10 bg-white p-6 shadow-xs sm:p-8"
               >
                 <div className="flex items-center justify-between">
                   <h2
                     id="payment-section-heading"
-                    className="font-display text-2xl font-bold text-[#F4F2EC]"
+                    className="font-display text-2xl font-bold text-[#121215]"
                   >
                     3. Collector Payment
                   </h2>
-                  <CreditCard weight="duotone" className="h-6 w-6 text-[#C4F53A]" />
+                  <CreditCard weight="duotone" className="h-6 w-6 text-[#1F44D8]" />
                 </div>
 
                 <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="cc-name"
-                      className="block text-xs font-semibold text-[#F4F2EC]"
+                      className="block text-xs font-semibold text-[#121215]"
                     >
                       Name on Card
                     </label>
@@ -530,14 +525,14 @@ export function CheckoutView() {
                       value={ccName}
                       onChange={(e) => setCcName(e.target.value)}
                       placeholder="Alex Rivera"
-                      className="mt-2 w-full rounded-2xl border border-white/15 bg-[#1C1C22] px-4 py-3 text-sm text-[#F4F2EC] placeholder:text-[#9E9A91]/60 focus:border-[#C4F53A] focus:outline-none"
+                      className="mt-2 w-full rounded-2xl border border-[#121215]/15 bg-[#F6F5F0] px-4 py-3 text-sm text-[#121215] placeholder:text-[#5A5852]/65 focus:border-[#1F44D8] focus:bg-white focus:outline-none"
                     />
                   </div>
 
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="cc-number"
-                      className="block text-xs font-semibold text-[#F4F2EC]"
+                      className="block text-xs font-semibold text-[#121215]"
                     >
                       Card Number
                     </label>
@@ -554,7 +549,7 @@ export function CheckoutView() {
                       value={ccNumber}
                       onChange={(e) => setCcNumber(formatCardNumber(e.target.value))}
                       placeholder="4242 4242 4242 4242"
-                      className="mt-2 w-full rounded-2xl border border-white/15 bg-[#1C1C22] px-4 py-3 font-mono-label text-sm text-[#F4F2EC] placeholder:text-[#9E9A91]/60 focus:border-[#C4F53A] focus:outline-none"
+                      className="mt-2 w-full rounded-2xl border border-[#121215]/15 bg-[#F6F5F0] px-4 py-3 font-mono-label text-sm text-[#121215] placeholder:text-[#5A5852]/65 focus:border-[#1F44D8] focus:bg-white focus:outline-none"
                     />
                   </div>
 
@@ -562,12 +557,11 @@ export function CheckoutView() {
                     <div className="flex items-baseline justify-between">
                       <label
                         htmlFor="cc-exp"
-                        className="block text-xs font-semibold text-[#F4F2EC]"
+                        className="block text-xs font-semibold text-[#121215]"
                       >
                         Expiration Date
                       </label>
-                      {/* Visible hint placed ABOVE input per autofill-payment-form */}
-                      <span id="exp-hint" className="font-mono-label text-[10px] text-[#9E9A91]">
+                      <span id="exp-hint" className="font-mono-label text-[10px] text-[#5A5852]">
                         Format: MM/YY
                       </span>
                     </div>
@@ -584,7 +578,7 @@ export function CheckoutView() {
                       value={ccExp}
                       onChange={(e) => setCcExp(formatExpiry(e.target.value))}
                       placeholder="09/29"
-                      className="mt-2 w-full rounded-2xl border border-white/15 bg-[#1C1C22] px-4 py-3 font-mono-label text-sm text-[#F4F2EC] placeholder:text-[#9E9A91]/60 focus:border-[#C4F53A] focus:outline-none"
+                      className="mt-2 w-full rounded-2xl border border-[#121215]/15 bg-[#F6F5F0] px-4 py-3 font-mono-label text-sm text-[#121215] placeholder:text-[#5A5852]/65 focus:border-[#1F44D8] focus:bg-white focus:outline-none"
                     />
                   </div>
 
@@ -592,15 +586,14 @@ export function CheckoutView() {
                     <div className="flex items-baseline justify-between">
                       <label
                         htmlFor="cc-csc"
-                        className="block text-xs font-semibold text-[#F4F2EC]"
+                        className="block text-xs font-semibold text-[#121215]"
                       >
                         Security Code (CVC)
                       </label>
-                      <span id="csc-hint" className="font-mono-label text-[10px] text-[#9E9A91]">
+                      <span id="csc-hint" className="font-mono-label text-[10px] text-[#5A5852]">
                         3 or 4 digits
                       </span>
                     </div>
-                    {/* Unmasked type="text" + inputMode="numeric" per autofill-payment-form */}
                     <input
                       id="cc-csc"
                       name="cc-csc"
@@ -615,7 +608,7 @@ export function CheckoutView() {
                       value={ccCsc}
                       onChange={(e) => setCcCsc(e.target.value.replace(/[^\d]/g, '').slice(0, 4))}
                       placeholder="842"
-                      className="mt-2 w-full rounded-2xl border border-white/15 bg-[#1C1C22] px-4 py-3 font-mono-label text-sm text-[#F4F2EC] placeholder:text-[#9E9A91]/60 focus:border-[#C4F53A] focus:outline-none"
+                      className="mt-2 w-full rounded-2xl border border-[#121215]/15 bg-[#F6F5F0] px-4 py-3 font-mono-label text-sm text-[#121215] placeholder:text-[#5A5852]/65 focus:border-[#1F44D8] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
@@ -624,7 +617,7 @@ export function CheckoutView() {
                   type="submit"
                   disabled={submitting}
                   data-agent="complete-order-submit"
-                  className="mt-8 flex w-full items-center justify-center gap-2.5 rounded-full bg-[#C4F53A] px-8 py-4 text-sm font-bold text-[#0A0A0C] shadow-[0_12px_40px_rgba(196,245,58,0.28)] transition duration-200 hover:scale-[1.01] hover:bg-[#d2ff59] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="mt-8 flex w-full items-center justify-center gap-2.5 rounded-full bg-[#1F44D8] px-8 py-4 text-sm font-bold text-white shadow-[0_12px_32px_rgba(31,68,216,0.28)] transition duration-200 hover:scale-[1.01] hover:bg-[#1836B2] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <LockKey weight="fill" className="h-4 w-4" />
                   <span>
@@ -638,12 +631,12 @@ export function CheckoutView() {
 
             {/* Right Sticky Order Summary */}
             <aside className="lg:col-span-5">
-              <div className="sticky top-28 rounded-[32px] border border-white/12 bg-[#131317] p-6 sm:p-8">
-                <h2 className="font-display text-2xl font-bold text-[#F4F2EC]">
+              <div className="sticky top-28 rounded-[32px] border border-[#121215]/10 bg-white p-6 shadow-[0_8px_30px_rgba(18,18,21,0.06)] sm:p-8">
+                <h2 className="font-display text-2xl font-bold text-[#121215]">
                   Works in Your Crate ({cart.reduce((n, i) => n + i.quantity, 0)})
                 </h2>
 
-                <ul className="mt-5 divide-y divide-white/10">
+                <ul className="mt-5 divide-y divide-[#121215]/10">
                   {cart.map((item) => (
                     <li key={item.key} className="flex items-center justify-between gap-4 py-4">
                       <div className="flex items-center gap-3.5">
@@ -653,49 +646,49 @@ export function CheckoutView() {
                           className="h-16 w-16 rounded-2xl object-cover"
                         />
                         <div>
-                          <p className="font-display text-sm font-bold text-[#F4F2EC]">
+                          <p className="font-display text-sm font-bold text-[#121215]">
                             {item.product.title}{' '}
-                            <span className="font-mono-label text-xs text-[#9E9A91]">
+                            <span className="font-mono-label text-xs text-[#5A5852]">
                               x{item.quantity}
                             </span>
                           </p>
-                          <p className="text-xs text-[#9E9A91]">
+                          <p className="text-xs text-[#5A5852]">
                             {item.editionLabel} · {item.frameLabel}
                           </p>
-                          <p className="font-mono-label text-[10px] text-[#C4F53A]">
+                          <p className="font-mono-label text-[10px] font-bold text-[#1F44D8]">
                             {item.product.coaCode}
                           </p>
                         </div>
                       </div>
-                      <span className="font-mono-label text-sm font-bold text-[#F4F2EC]">
+                      <span className="font-mono-label text-sm font-bold text-[#121215]">
                         ${(item.unitPrice * item.quantity).toLocaleString()}
                       </span>
                     </li>
                   ))}
                 </ul>
 
-                <dl className="mt-4 space-y-2.5 border-t border-white/10 pt-5 text-sm">
-                  <div className="flex justify-between text-[#9E9A91]">
+                <dl className="mt-4 space-y-2.5 border-t border-[#121215]/10 pt-5 text-sm">
+                  <div className="flex justify-between text-[#5A5852]">
                     <dt>Subtotal</dt>
-                    <dd className="font-mono-label text-[#F4F2EC]">
+                    <dd className="font-mono-label text-[#121215]">
                       ${subtotal.toLocaleString()}
                     </dd>
                   </div>
                   {discountAmount > 0 && (
-                    <div className="flex justify-between text-[#C4F53A]">
+                    <div className="flex justify-between font-medium text-[#1F44D8]">
                       <dt>Collector Privilege</dt>
                       <dd className="font-mono-label">-${discountAmount.toLocaleString()}</dd>
                     </div>
                   )}
-                  <div className="flex justify-between text-[#9E9A91]">
+                  <div className="flex justify-between text-[#5A5852]">
                     <dt>Insured Art Transit</dt>
-                    <dd className="font-mono-label text-[#F4F2EC]">
+                    <dd className="font-mono-label text-[#121215]">
                       {shippingCost === 0 ? 'FREE' : `$${shippingCost}`}
                     </dd>
                   </div>
-                  <div className="flex justify-between border-t border-white/10 pt-4 text-lg font-bold text-[#F4F2EC]">
+                  <div className="flex justify-between border-t border-[#121215]/10 pt-4 text-lg font-bold text-[#121215]">
                     <dt>Total Due</dt>
-                    <dd className="font-mono-label text-2xl text-[#C4F53A]">
+                    <dd className="font-mono-label text-2xl text-[#1F44D8]">
                       ${finalTotal.toLocaleString()}
                     </dd>
                   </div>

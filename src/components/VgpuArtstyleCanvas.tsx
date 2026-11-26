@@ -134,7 +134,7 @@ export function VgpuArtstyleCanvas({ modeIndex, palette, className = '' }: VgpuA
           webgpuActive ? 'opacity-100' : 'opacity-0'
         }`}
       />
-      <div className="pointer-events-none absolute right-4 bottom-4 z-10 rounded-full border border-white/15 bg-[#0A0A0C]/75 px-3 py-1 font-mono-label text-[10px] tracking-[0.18em] text-[#F4F2EC]/70 uppercase backdrop-blur-md">
+      <div className="pointer-events-none absolute right-4 bottom-4 z-10 rounded-full border border-[#121215]/12 bg-white/85 px-3 py-1 font-mono-label text-[10px] tracking-[0.18em] text-[#121215]/75 uppercase shadow-sm backdrop-blur-md">
         {webgpuActive ? 'VGPU WEBGPU LIVE SHADER' : 'STUDIO PIGMENT STAGE'}
       </div>
     </div>

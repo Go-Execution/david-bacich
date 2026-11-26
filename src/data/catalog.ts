@@ -64,17 +64,17 @@ export const BACICH_STICKER_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260">
     <defs>
       <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#C4F53A"/>
-        <stop offset="50%" stop-color="#FF5429"/>
-        <stop offset="100%" stop-color="#2864FF"/>
+        <stop offset="0%" stop-color="#1F44D8"/>
+        <stop offset="52%" stop-color="#FF5429"/>
+        <stop offset="100%" stop-color="#C4F53A"/>
       </linearGradient>
     </defs>
-    <circle cx="130" cy="130" r="118" fill="#0A0A0C" stroke="#F4F2EC" stroke-width="10"/>
+    <circle cx="130" cy="130" r="118" fill="#FFFFFF" stroke="#121215" stroke-width="10"/>
     <circle cx="130" cy="130" r="102" fill="url(#g)"/>
-    <circle cx="130" cy="130" r="78" fill="#0A0A0C"/>
-    <path d="M108 174 L132 84 H158 L140 124 H166 L118 182 L130 138 H104 Z" fill="#C4F53A"/>
-    <text x="130" y="52" text-anchor="middle" fill="#0A0A0C" font-family="Arial Black, sans-serif" font-weight="900" font-size="16" letter-spacing="2">BACICH ARTSTYLES</text>
-    <text x="130" y="218" text-anchor="middle" fill="#0A0A0C" font-family="Arial Black, sans-serif" font-weight="900" font-size="14" letter-spacing="2">PEEL &amp; COLLECT 07</text>
+    <circle cx="130" cy="130" r="76" fill="#FFFFFF"/>
+    <path d="M108 174 L132 84 H158 L140 124 H166 L118 182 L130 138 H104 Z" fill="#1F44D8"/>
+    <text x="130" y="52" text-anchor="middle" fill="#FFFFFF" font-family="Arial Black, sans-serif" font-weight="900" font-size="16" letter-spacing="2">BACICH ARTSTYLES</text>
+    <text x="130" y="218" text-anchor="middle" fill="#121215" font-family="Arial Black, sans-serif" font-weight="900" font-size="14" letter-spacing="2">PEEL &amp; COLLECT 07</text>
   </svg>`
 )}`;
 
@@ -91,11 +91,11 @@ export const ARTSTYLE_COLLECTIONS: ArtstyleCollection[] = [
     heroImage: '/artworks/velvet-voltage.jpg',
     badgeText: 'NEO-POP IMPASTO',
     palette: {
-      c1: [0.11, 0.25, 0.82, 1.0],
-      c2: [0.95, 0.31, 0.12, 1.0],
-      c3: [0.77, 0.96, 0.23, 1.0],
+      c1: [0.68, 0.78, 1.0, 1.0],
+      c2: [1.0, 0.78, 0.68, 1.0],
+      c3: [0.84, 0.96, 0.52, 1.0],
       cssFallback:
-        'radial-gradient(circle at 20% 25%, rgba(28, 78, 216, 0.45), transparent 55%), radial-gradient(circle at 80% 70%, rgba(242, 79, 31, 0.42), transparent 55%), #0A0A0C',
+        'radial-gradient(circle at 20% 25%, rgba(31, 68, 216, 0.16), transparent 55%), radial-gradient(circle at 80% 70%, rgba(242, 79, 31, 0.15), transparent 55%), #ECEAE2',
     },
   },
   {
@@ -110,11 +110,11 @@ export const ARTSTYLE_COLLECTIONS: ArtstyleCollection[] = [
     heroImage: '/artworks/assemblage-box.jpg',
     badgeText: '3D BOX ASSEMBLAGE',
     palette: {
-      c1: [0.08, 0.32, 0.76, 1.0],
-      c2: [0.92, 0.48, 0.14, 1.0],
-      c3: [0.77, 0.96, 0.23, 1.0],
+      c1: [0.66, 0.8, 0.98, 1.0],
+      c2: [0.99, 0.82, 0.65, 1.0],
+      c3: [0.76, 0.88, 1.0, 1.0],
       cssFallback:
-        'radial-gradient(circle at 30% 30%, rgba(20, 92, 204, 0.44), transparent 55%), radial-gradient(circle at 75% 75%, rgba(235, 122, 36, 0.38), transparent 55%), #0A0A0C',
+        'radial-gradient(circle at 30% 30%, rgba(31, 68, 216, 0.16), transparent 55%), radial-gradient(circle at 75% 75%, rgba(235, 122, 36, 0.14), transparent 55%), #ECEAE2',
     },
   },
   {
@@ -129,11 +129,11 @@ export const ARTSTYLE_COLLECTIONS: ArtstyleCollection[] = [
     heroImage: '/artworks/chromatic-canopy.jpg',
     badgeText: 'GOLD-LEAF BOTANICAL',
     palette: {
-      c1: [0.78, 0.08, 0.52, 1.0],
-      c2: [0.05, 0.62, 0.58, 1.0],
-      c3: [0.96, 0.78, 0.15, 1.0],
+      c1: [0.96, 0.72, 0.88, 1.0],
+      c2: [0.68, 0.92, 0.88, 1.0],
+      c3: [0.99, 0.89, 0.58, 1.0],
       cssFallback:
-        'radial-gradient(circle at 25% 30%, rgba(199, 20, 133, 0.42), transparent 55%), radial-gradient(circle at 75% 70%, rgba(13, 158, 148, 0.4), transparent 55%), #0A0A0C',
+        'radial-gradient(circle at 25% 30%, rgba(199, 20, 133, 0.14), transparent 55%), radial-gradient(circle at 75% 70%, rgba(13, 158, 148, 0.14), transparent 55%), #ECEAE2',
     },
   },
   {
@@ -148,11 +148,11 @@ export const ARTSTYLE_COLLECTIONS: ArtstyleCollection[] = [
     heroImage: '/artworks/kinetic-jazz.jpg',
     badgeText: 'LIMITED STUDIO EDITIONS',
     palette: {
-      c1: [0.16, 0.28, 0.85, 1.0],
-      c2: [0.89, 0.24, 0.14, 1.0],
-      c3: [0.77, 0.96, 0.23, 1.0],
+      c1: [0.7, 0.78, 1.0, 1.0],
+      c2: [0.98, 0.76, 0.72, 1.0],
+      c3: [0.85, 0.96, 0.56, 1.0],
       cssFallback:
-        'radial-gradient(circle at 22% 28%, rgba(41, 71, 217, 0.42), transparent 55%), radial-gradient(circle at 78% 68%, rgba(196, 245, 58, 0.34), transparent 55%), #0A0A0C',
+        'radial-gradient(circle at 22% 28%, rgba(31, 68, 216, 0.16), transparent 55%), radial-gradient(circle at 78% 68%, rgba(160, 215, 30, 0.15), transparent 55%), #ECEAE2',
     },
   },
 ];
@@ -192,27 +192,27 @@ export const FRAME_OPTIONS: FrameOption[] = [
   },
   {
     id: 'obsidian-gallery',
-    label: 'Matte Obsidian Hardwood',
+    label: 'Matte Sumi Ash Frame',
     priceDelta: 140,
-    borderClass: 'border-[12px] border-[#111114] shadow-[0_24px_60px_rgba(0,0,0,0.7)]',
-    matClass: 'bg-[#F4F2EC] p-4',
+    borderClass: 'border-[12px] border-[#16161A] shadow-[0_24px_60px_rgba(18,18,21,0.22)]',
+    matClass: 'bg-white p-4',
     description: 'Solid ash milled profile with 99% UV museum acrylic',
   },
   {
     id: 'raw-maple',
     label: 'Kiln Maple Float Frame',
     priceDelta: 180,
-    borderClass: 'border-[12px] border-[#C89F70] shadow-[0_24px_60px_rgba(0,0,0,0.7)]',
-    matClass: 'bg-[#0A0A0C] p-3',
-    description: 'Warm natural maple with a 10mm shadow float reveal',
+    borderClass: 'border-[12px] border-[#C89F70] shadow-[0_24px_60px_rgba(18,18,21,0.2)]',
+    matClass: 'bg-[#F6F5F0] p-3',
+    description: 'Warm natural maple with a 10mm gallery shadow reveal',
   },
   {
     id: 'volt-acrylic',
-    label: 'Acid-Volt Collector Box',
+    label: 'Cobalt Collector Vitrine',
     priceDelta: 240,
-    borderClass: 'border-[8px] border-[#C4F53A] shadow-[0_0_40px_rgba(196,245,58,0.28)]',
-    matClass: 'bg-[#131317] p-3',
-    description: 'Fluorescent edge-lit museum vitrine built in-house',
+    borderClass: 'border-[8px] border-[#1F44D8] shadow-[0_20px_50px_rgba(31,68,216,0.24)]',
+    matClass: 'bg-white p-3',
+    description: 'Translucent cobalt acrylic vitrine built in-house',
   },
 ];
 
@@ -392,7 +392,7 @@ export const ART_PRODUCTS: ArtProduct[] = [
     image: '/artworks/artist-studio.jpg',
     secondaryImage: '/artworks/kinetic-jazz.jpg',
     story:
-      'The ultimate starter hit of Bacich Artstyles. Packed inside a wax-stamped black kraft portfolio with an archival mini print, three prismatic foil art cards, and weatherproof vinyl studio stickers.',
+      'The ultimate starter hit of Bacich Artstyles. Packed inside a wax-stamped studio kraft portfolio with an archival mini print, three prismatic foil art cards, and weatherproof vinyl studio stickers.',
     materials: ['1x Signed 12x12 in Risograph print', '3x Prismatic holographic foil art cards', '5x Heavy die-cut vinyl studio stickers'],
     coaCode: 'COA-BC-2677',
   },

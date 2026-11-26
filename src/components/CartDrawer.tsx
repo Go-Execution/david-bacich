@@ -34,7 +34,6 @@ export function CartDrawer() {
   const [promoInput, setPromoInput] = useState('');
   const [promoFeedback, setPromoFeedback] = useState<string | null>(null);
 
-  // Sync React state with native top-layer <dialog> showModal() / close()
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -48,7 +47,6 @@ export function CartDrawer() {
     }
   }, [isCartDrawerOpen]);
 
-  // Modern Web Guidance: light-dismiss fallback for browsers without native `closedby="any"`
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -100,17 +98,17 @@ export function CartDrawer() {
       {...({ closedby: 'any' } as Record<string, string>)}
       className="cart-dialog"
     >
-      <div className="flex h-full flex-col bg-[#131317] text-[#F4F2EC]">
+      <div className="flex h-full flex-col bg-white text-[#121215]">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-white/10 px-6 py-5">
+        <div className="flex items-center justify-between border-b border-[#121215]/10 px-6 py-5">
           <div>
             <h2
               id="cart-drawer-title"
-              className="font-display text-xl font-bold tracking-tight text-[#F4F2EC]"
+              className="font-display text-xl font-bold tracking-tight text-[#121215]"
             >
               Collector Bag ({cartCount})
             </h2>
-            <p className="font-mono-label text-[11px] text-[#9E9A91]">
+            <p className="font-mono-label text-[11px] text-[#5A5852]">
               INSURED ATELIER DISPATCH · COA INCLUDED
             </p>
           </div>
@@ -119,26 +117,28 @@ export function CartDrawer() {
             data-agent="close-cart-drawer"
             aria-label="Close collector bag"
             onClick={() => dialogRef.current?.close()}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#1C1C22] text-[#F4F2EC] transition duration-200 hover:border-[#C4F53A] hover:text-[#C4F53A] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#C4F53A] focus-visible:outline-none"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#121215]/12 bg-[#F6F5F0] text-[#121215] transition duration-200 hover:border-[#1F44D8] hover:text-[#1F44D8] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#1F44D8] focus-visible:outline-none"
           >
             <X weight="bold" className="h-4 w-4" />
           </button>
         </div>
 
         {/* Insured Art Crate Progress Meter */}
-        <div className="border-b border-white/10 bg-[#1C1C22]/70 px-6 py-3.5">
+        <div className="border-b border-[#121215]/10 bg-[#F6F5F0] px-6 py-3.5">
           <div className="mb-2 flex items-center justify-between text-xs">
-            <span className="flex items-center gap-1.5 font-medium text-[#F4F2EC]/90">
-              <Package weight="duotone" className="h-4 w-4 text-[#C4F53A]" />
+            <span className="flex items-center gap-1.5 font-medium text-[#121215]">
+              <Package weight="duotone" className="h-4 w-4 text-[#1F44D8]" />
               {remainingForFreeCrate === 0
                 ? 'Unlocked Free White-Glove Art Crate Shipping!'
                 : `Add $${remainingForFreeCrate} more for Free Art Crate Shipping`}
             </span>
-            <span className="font-mono-label text-[11px] text-[#C4F53A]">{crateProgress}%</span>
+            <span className="font-mono-label text-[11px] font-bold text-[#1F44D8]">
+              {crateProgress}%
+            </span>
           </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#121215]/10">
             <div
-              className="h-full rounded-full bg-[#C4F53A] transition-all duration-500"
+              className="h-full rounded-full bg-[#1F44D8] transition-all duration-500"
               style={{ width: `${crateProgress}%` }}
             />
           </div>
@@ -148,13 +148,13 @@ export function CartDrawer() {
         <div className="flex-1 overflow-y-auto px-6 py-5">
           {cart.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center py-12 text-center">
-              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-3xl border border-white/10 bg-[#1C1C22] text-[#C4F53A]">
+              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-3xl border border-[#121215]/10 bg-[#F6F5F0] text-[#1F44D8]">
                 <Package weight="duotone" className="h-8 w-8" />
               </div>
-              <p className="font-display text-xl font-bold text-[#F4F2EC]">
+              <p className="font-display text-xl font-bold text-[#121215]">
                 Your walls are still quiet
               </p>
-              <p className="mt-2 max-w-[26ch] text-sm text-[#9E9A91]">
+              <p className="mt-2 max-w-[26ch] text-sm text-[#5A5852]">
                 Explore David Bacich originals, 3D shadow crates, and signed risographs.
               </p>
               <button
@@ -163,7 +163,7 @@ export function CartDrawer() {
                   dialogRef.current?.close();
                   navigate({ name: 'shop', filterStyle: 'all' });
                 }}
-                className="mt-6 rounded-full bg-[#C4F53A] px-6 py-3 text-sm font-bold text-[#0A0A0C] transition hover:scale-[1.02] active:scale-[0.98]"
+                className="mt-6 rounded-full bg-[#1F44D8] px-6 py-3 text-sm font-bold text-white transition hover:scale-[1.02] hover:bg-[#1836B2] active:scale-[0.98]"
               >
                 Browse Studio Works
               </button>
@@ -173,7 +173,7 @@ export function CartDrawer() {
               {cart.map((item) => (
                 <li
                   key={item.key}
-                  className="flex gap-4 rounded-2xl border border-white/10 bg-[#1C1C22] p-3.5"
+                  className="flex gap-4 rounded-2xl border border-[#121215]/10 bg-[#F6F5F0] p-3.5"
                 >
                   <button
                     type="button"
@@ -181,7 +181,7 @@ export function CartDrawer() {
                       dialogRef.current?.close();
                       navigate({ name: 'product', slug: item.product.slug });
                     }}
-                    className="h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#0A0A0C] focus-visible:ring-2 focus-visible:ring-[#C4F53A] focus-visible:outline-none"
+                    className="h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-[#121215]/10 bg-white focus-visible:ring-2 focus-visible:ring-[#1F44D8] focus-visible:outline-none"
                   >
                     <img
                       src={item.product.image}
@@ -199,7 +199,7 @@ export function CartDrawer() {
                             dialogRef.current?.close();
                             navigate({ name: 'product', slug: item.product.slug });
                           }}
-                          className="truncate text-left font-display text-base font-bold text-[#F4F2EC] hover:text-[#C4F53A]"
+                          className="truncate text-left font-display text-base font-bold text-[#121215] hover:text-[#1F44D8]"
                         >
                           {item.product.title}
                         </button>
@@ -207,28 +207,28 @@ export function CartDrawer() {
                           type="button"
                           aria-label={`Remove ${item.product.title}`}
                           onClick={() => removeFromCart(item.key)}
-                          className="rounded-lg p-1 text-[#9E9A91] transition hover:bg-white/10 hover:text-red-400 active:scale-[0.96]"
+                          className="rounded-lg p-1 text-[#5A5852] transition hover:bg-[#121215]/8 hover:text-red-600 active:scale-[0.96]"
                         >
                           <Trash weight="bold" className="h-4 w-4" />
                         </button>
                       </div>
-                      <p className="mt-0.5 text-xs text-[#9E9A91]">
+                      <p className="mt-0.5 text-xs text-[#5A5852]">
                         {item.editionLabel} · {item.frameLabel}
                       </p>
                     </div>
 
                     <div className="mt-3 flex items-center justify-between">
                       {item.product.isOneOfOne ? (
-                        <span className="rounded-full border border-[#C4F53A]/35 bg-[#C4F53A]/10 px-2.5 py-0.5 font-mono-label text-[10px] font-bold text-[#C4F53A]">
+                        <span className="rounded-full border border-[#1F44D8]/25 bg-[#1F44D8]/10 px-2.5 py-0.5 font-mono-label text-[10px] font-bold text-[#1F44D8]">
                           1-OF-1 ORIGINAL
                         </span>
                       ) : (
-                        <div className="flex items-center gap-1 rounded-full border border-white/15 bg-[#131317] p-1">
+                        <div className="flex items-center gap-1 rounded-full border border-[#121215]/12 bg-white p-1">
                           <button
                             type="button"
                             aria-label="Decrease quantity"
                             onClick={() => updateQuantity(item.key, -1)}
-                            className="flex h-6 w-6 items-center justify-center rounded-full text-[#F4F2EC] hover:bg-white/10 active:scale-[0.95]"
+                            className="flex h-6 w-6 items-center justify-center rounded-full text-[#121215] hover:bg-[#121215]/8 active:scale-[0.95]"
                           >
                             <Minus weight="bold" className="h-3 w-3" />
                           </button>
@@ -239,14 +239,14 @@ export function CartDrawer() {
                             type="button"
                             aria-label="Increase quantity"
                             onClick={() => updateQuantity(item.key, 1)}
-                            className="flex h-6 w-6 items-center justify-center rounded-full text-[#F4F2EC] hover:bg-white/10 active:scale-[0.95]"
+                            className="flex h-6 w-6 items-center justify-center rounded-full text-[#121215] hover:bg-[#121215]/8 active:scale-[0.95]"
                           >
                             <Plus weight="bold" className="h-3 w-3" />
                           </button>
                         </div>
                       )}
 
-                      <span className="font-mono-label text-sm font-bold text-[#F4F2EC]">
+                      <span className="font-mono-label text-sm font-bold text-[#121215]">
                         ${(item.unitPrice * item.quantity).toLocaleString()}
                       </span>
                     </div>
@@ -259,19 +259,19 @@ export function CartDrawer() {
 
         {/* Footer Totals & Actions */}
         {cart.length > 0 && (
-          <div className="border-t border-white/10 bg-[#0A0A0C]/90 px-6 py-5">
+          <div className="border-t border-[#121215]/10 bg-[#F6F5F0] px-6 py-5">
             {/* Collector Promo Input */}
             <form onSubmit={handlePromoSubmit} className="mb-4">
               {promoCode ? (
-                <div className="flex items-center justify-between rounded-xl border border-[#C4F53A]/40 bg-[#C4F53A]/10 px-3.5 py-2 text-xs">
-                  <span className="flex items-center gap-1.5 font-mono-label font-bold text-[#C4F53A]">
+                <div className="flex items-center justify-between rounded-xl border border-[#1F44D8]/30 bg-[#1F44D8]/10 px-3.5 py-2 text-xs">
+                  <span className="flex items-center gap-1.5 font-mono-label font-bold text-[#1F44D8]">
                     <Tag weight="fill" className="h-3.5 w-3.5" />
                     {promoCode} (-${discountAmount.toLocaleString()})
                   </span>
                   <button
                     type="button"
                     onClick={removePromoCode}
-                    className="text-[#F4F2EC]/75 underline hover:text-[#F4F2EC]"
+                    className="text-[#121215]/75 underline hover:text-[#121215]"
                   >
                     Remove
                   </button>
@@ -287,35 +287,37 @@ export function CartDrawer() {
                     value={promoInput}
                     onChange={(e) => setPromoInput(e.target.value)}
                     placeholder="Collector code (try BACICH15)"
-                    className="flex-1 rounded-full border border-white/15 bg-[#131317] px-4 py-2 text-xs text-[#F4F2EC] placeholder:text-[#9E9A91] focus:border-[#C4F53A] focus:outline-none"
+                    className="flex-1 rounded-full border border-[#121215]/15 bg-white px-4 py-2 text-xs text-[#121215] placeholder:text-[#5A5852] focus:border-[#1F44D8] focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="rounded-full border border-white/20 bg-[#1C1C22] px-4 py-2 text-xs font-semibold text-[#F4F2EC] transition hover:border-[#C4F53A] hover:text-[#C4F53A] active:scale-[0.98]"
+                    className="rounded-full border border-[#121215]/15 bg-white px-4 py-2 text-xs font-semibold text-[#121215] transition hover:border-[#1F44D8] hover:text-[#1F44D8] active:scale-[0.98]"
                   >
                     Apply
                   </button>
                 </div>
               )}
               {promoFeedback && !promoCode && (
-                <p className="mt-1.5 text-[11px] text-[#9E9A91]">{promoFeedback}</p>
+                <p className="mt-1.5 text-[11px] text-[#5A5852]">{promoFeedback}</p>
               )}
             </form>
 
             <div className="space-y-1.5 text-sm">
-              <div className="flex justify-between text-[#9E9A91]">
+              <div className="flex justify-between text-[#5A5852]">
                 <span>Subtotal</span>
-                <span className="font-mono-label">${subtotal.toLocaleString()}</span>
+                <span className="font-mono-label text-[#121215]">
+                  ${subtotal.toLocaleString()}
+                </span>
               </div>
               {discountAmount > 0 && (
-                <div className="flex justify-between text-[#C4F53A]">
+                <div className="flex justify-between font-medium text-[#1F44D8]">
                   <span>Collector Privilege</span>
                   <span className="font-mono-label">-${discountAmount.toLocaleString()}</span>
                 </div>
               )}
-              <div className="flex justify-between border-t border-white/10 pt-2 text-base font-bold text-[#F4F2EC]">
+              <div className="flex justify-between border-t border-[#121215]/10 pt-2 text-base font-bold text-[#121215]">
                 <span>Estimated Total</span>
-                <span className="font-mono-label text-lg text-[#C4F53A]">
+                <span className="font-mono-label text-lg text-[#1F44D8]">
                   ${netTotal.toLocaleString()}
                 </span>
               </div>
@@ -330,7 +332,7 @@ export function CartDrawer() {
                   dialogRef.current?.close();
                   navigate({ name: 'checkout' });
                 }}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#C4F53A] px-6 py-3.5 text-sm font-bold text-[#0A0A0C] shadow-[0_8px_30px_rgba(196,245,58,0.25)] transition duration-200 hover:scale-[1.01] hover:bg-[#d2ff59] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#C4F53A] focus-visible:outline-none"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#1F44D8] px-6 py-3.5 text-sm font-bold text-white shadow-[0_8px_24px_rgba(31,68,216,0.28)] transition duration-200 hover:scale-[1.01] hover:bg-[#1836B2] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#1F44D8] focus-visible:outline-none"
               >
                 <span>Proceed to Collector Checkout</span>
                 <ArrowRight weight="bold" className="h-4 w-4" />
@@ -344,15 +346,15 @@ export function CartDrawer() {
                   dialogRef.current?.close();
                   navigate({ name: 'cart' });
                 }}
-                className="w-full rounded-full border border-white/15 bg-[#131317] px-6 py-2.5 text-xs font-semibold text-[#F4F2EC]/85 transition hover:border-white/35 hover:text-[#F4F2EC] active:scale-[0.98]"
+                className="w-full rounded-full border border-[#121215]/15 bg-white px-6 py-2.5 text-xs font-semibold text-[#121215]/85 transition hover:border-[#121215]/35 hover:text-[#121215] active:scale-[0.98]"
               >
                 Open Full Collector Bag View
               </button>
             </div>
 
-            <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[11px] text-[#9E9A91]">
-              <ShieldCheck weight="fill" className="h-4 w-4 text-[#C4F53A]" />
-              <span>Signed Certificate of Authenticity & full transit insurance</span>
+            <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[11px] text-[#5A5852]">
+              <ShieldCheck weight="fill" className="h-4 w-4 text-[#1F44D8]" />
+              <span>Signed Certificate of Authenticity &amp; full transit insurance</span>
             </p>
           </div>
         )}

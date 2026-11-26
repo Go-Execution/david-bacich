@@ -53,9 +53,9 @@ export function Navbar() {
           type="button"
           data-agent="brand-home-trigger"
           onClick={() => goHomeSection()}
-          className="studio-glass group flex items-center gap-3 rounded-full py-2 pr-5 pl-2.5 text-left transition duration-200 hover:border-[#C4F53A]/50 hover:bg-[#1C1C22] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#C4F53A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0C] focus-visible:outline-none"
+          className="studio-glass group flex items-center gap-3 rounded-full py-2 pr-5 pl-2.5 text-left transition duration-200 hover:border-[#1F44D8]/45 hover:bg-white active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#1F44D8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F5F0] focus-visible:outline-none"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#C4F53A] text-[#0A0A0C] transition-transform duration-300 group-hover:rotate-[-10deg]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1F44D8] text-white transition-transform duration-300 group-hover:rotate-[-10deg]">
             <svg viewBox="0 0 32 32" className="h-5 w-5" aria-hidden="true">
               <path
                 d="M7 25L14 7h6l-3.5 8H22L12 26l2.5-8H9.5L7 25z"
@@ -64,10 +64,10 @@ export function Navbar() {
             </svg>
           </span>
           <span className="flex flex-col leading-none">
-            <span className="font-display text-base font-extrabold tracking-tight text-[#F4F2EC]">
-              BACICH<sup className="ml-0.5 text-[10px] font-bold text-[#C4F53A]">®</sup>
+            <span className="font-display text-base font-extrabold tracking-tight text-[#121215]">
+              BACICH<sup className="ml-0.5 text-[10px] font-bold text-[#1F44D8]">®</sup>
             </span>
-            <span className="font-mono-label text-[9px] tracking-[0.2em] text-[#9E9A91] uppercase">
+            <span className="font-mono-label text-[9px] tracking-[0.2em] text-[#5A5852] uppercase">
               ARTSTYLES ATELIER
             </span>
           </span>
@@ -82,10 +82,10 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => goHomeSection()}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#C4F53A] focus-visible:outline-none ${
+            className={`rounded-full px-4 py-2 text-sm font-medium transition duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#1F44D8] focus-visible:outline-none ${
               route.name === 'home'
-                ? 'bg-[#F4F2EC] text-[#0A0A0C]'
-                : 'text-[#F4F2EC]/80 hover:bg-white/10 hover:text-[#F4F2EC]'
+                ? 'bg-[#121215] text-white'
+                : 'text-[#121215]/75 hover:bg-[#121215]/6 hover:text-[#121215]'
             }`}
           >
             Atelier
@@ -95,7 +95,7 @@ export function Navbar() {
             type="button"
             data-agent="nav-artstyles"
             onClick={() => goHomeSection('artstyles-stage')}
-            className="rounded-full px-4 py-2 text-sm font-medium text-[#F4F2EC]/80 transition duration-200 hover:bg-white/10 hover:text-[#F4F2EC] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#C4F53A] focus-visible:outline-none"
+            className="rounded-full px-4 py-2 text-sm font-medium text-[#121215]/75 transition duration-200 hover:bg-[#121215]/6 hover:text-[#121215] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#1F44D8] focus-visible:outline-none"
           >
             4 Artstyles
           </button>
@@ -107,10 +107,10 @@ export function Navbar() {
               sfxBoop();
               navigate({ name: 'shop', filterStyle: 'all' });
             }}
-            className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#C4F53A] focus-visible:outline-none ${
+            className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#1F44D8] focus-visible:outline-none ${
               route.name === 'shop' || route.name === 'product'
-                ? 'bg-[#F4F2EC] text-[#0A0A0C]'
-                : 'text-[#F4F2EC]/80 hover:bg-white/10 hover:text-[#F4F2EC]'
+                ? 'bg-[#121215] text-white'
+                : 'text-[#121215]/75 hover:bg-[#121215]/6 hover:text-[#121215]'
             }`}
           >
             <span>Shop Works</span>
@@ -126,10 +126,10 @@ export function Navbar() {
               sfxBoop();
               navigate({ name: 'cart' });
             }}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#C4F53A] focus-visible:outline-none ${
+            className={`rounded-full px-4 py-2 text-sm font-medium transition duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#1F44D8] focus-visible:outline-none ${
               route.name === 'cart'
-                ? 'bg-[#F4F2EC] text-[#0A0A0C]'
-                : 'text-[#F4F2EC]/80 hover:bg-white/10 hover:text-[#F4F2EC]'
+                ? 'bg-[#121215] text-white'
+                : 'text-[#121215]/75 hover:bg-[#121215]/6 hover:text-[#121215]'
             }`}
           >
             Collector Bag
@@ -142,10 +142,10 @@ export function Navbar() {
               sfxBoop();
               navigate({ name: 'checkout' });
             }}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#C4F53A] focus-visible:outline-none ${
+            className={`rounded-full px-4 py-2 text-sm font-medium transition duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#1F44D8] focus-visible:outline-none ${
               route.name === 'checkout'
-                ? 'bg-[#F4F2EC] text-[#0A0A0C]'
-                : 'text-[#F4F2EC]/80 hover:bg-white/10 hover:text-[#F4F2EC]'
+                ? 'bg-[#121215] text-white'
+                : 'text-[#121215]/75 hover:bg-[#121215]/6 hover:text-[#121215]'
             }`}
           >
             Checkout
@@ -161,12 +161,12 @@ export function Navbar() {
             onClick={toggleSound}
             aria-label={soundEnabled ? 'Mute studio UI sound effects' : 'Enable studio UI sound effects'}
             title={soundEnabled ? 'React Bits Web Audio SFX On' : 'React Bits Web Audio SFX Muted'}
-            className="studio-glass hidden h-11 items-center gap-2 rounded-full px-3.5 text-xs font-medium text-[#F4F2EC]/85 transition duration-200 hover:border-[#C4F53A]/50 hover:text-[#F4F2EC] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#C4F53A] focus-visible:outline-none sm:flex"
+            className="studio-glass hidden h-11 items-center gap-2 rounded-full px-3.5 text-xs font-medium text-[#121215]/85 transition duration-200 hover:border-[#1F44D8]/45 hover:text-[#121215] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#1F44D8] focus-visible:outline-none sm:flex"
           >
             {soundEnabled ? (
-              <SpeakerHigh weight="bold" className="h-4 w-4 text-[#C4F53A]" />
+              <SpeakerHigh weight="bold" className="h-4 w-4 text-[#1F44D8]" />
             ) : (
-              <SpeakerSlash weight="bold" className="h-4 w-4 text-[#9E9A91]" />
+              <SpeakerSlash weight="bold" className="h-4 w-4 text-[#5A5852]" />
             )}
             <span className="font-mono-label text-[10px] tracking-[0.14em] uppercase">
               {soundEnabled ? 'SFX' : 'MUTE'}
@@ -182,11 +182,11 @@ export function Navbar() {
               navigate({ name: 'shop', filterStyle: 'all' });
             }}
             aria-label={`Saved works (${wishlist.length})`}
-            className="studio-glass relative flex h-11 w-11 items-center justify-center rounded-full text-[#F4F2EC]/85 transition duration-200 hover:border-[#C4F53A]/50 hover:text-[#C4F53A] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#C4F53A] focus-visible:outline-none"
+            className="studio-glass relative flex h-11 w-11 items-center justify-center rounded-full text-[#121215]/85 transition duration-200 hover:border-[#1F44D8]/45 hover:text-[#1F44D8] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#1F44D8] focus-visible:outline-none"
           >
-            <Heart weight={wishlist.length > 0 ? 'fill' : 'bold'} className="h-4 w-4" />
+            <Heart weight={wishlist.length > 0 ? 'fill' : 'bold'} className="h-4 w-4 text-[#1F44D8]" />
             {wishlist.length > 0 && (
-              <span className="font-mono-label absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#1C1C22] px-1 text-[10px] font-bold text-[#C4F53A] ring-1 ring-[#C4F53A]/50">
+              <span className="font-mono-label absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#1F44D8] px-1 text-[10px] font-bold text-white shadow-sm">
                 {wishlist.length}
               </span>
             )}
@@ -200,11 +200,11 @@ export function Navbar() {
             aria-controls="collector-cart-drawer"
             aria-expanded={isCartDrawerOpen}
             onClick={openCartDrawer}
-            className="flex h-11 items-center gap-2.5 rounded-full bg-[#C4F53A] px-4 text-sm font-bold text-[#0A0A0C] shadow-[0_8px_28px_rgba(196,245,58,0.25)] transition duration-200 hover:scale-[1.02] hover:bg-[#d2ff59] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#C4F53A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0C] focus-visible:outline-none md:px-5"
+            className="flex h-11 items-center gap-2.5 rounded-full bg-[#1F44D8] px-4 text-sm font-bold text-white shadow-[0_8px_24px_rgba(31,68,216,0.28)] transition duration-200 hover:scale-[1.02] hover:bg-[#1836B2] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#1F44D8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F5F0] focus-visible:outline-none md:px-5"
           >
             <ShoppingBagOpen weight="bold" className="h-4 w-4" />
             <span className="hidden sm:inline">Bag</span>
-            <span className="font-mono-label flex h-6 min-w-6 items-center justify-center rounded-full bg-[#0A0A0C] px-1.5 text-xs font-bold text-[#C4F53A]">
+            <span className="font-mono-label flex h-6 min-w-6 items-center justify-center rounded-full bg-white px-1.5 text-xs font-bold text-[#1F44D8]">
               {cartCount}
             </span>
           </button>
@@ -216,7 +216,7 @@ export function Navbar() {
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="studio-glass flex h-11 w-11 items-center justify-center rounded-full text-[#F4F2EC] transition duration-200 hover:border-[#C4F53A]/50 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#C4F53A] focus-visible:outline-none lg:hidden"
+            className="studio-glass flex h-11 w-11 items-center justify-center rounded-full text-[#121215] transition duration-200 hover:border-[#1F44D8]/45 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#1F44D8] focus-visible:outline-none lg:hidden"
           >
             {mobileMenuOpen ? <X weight="bold" className="h-5 w-5" /> : <List weight="bold" className="h-5 w-5" />}
           </button>
@@ -225,20 +225,20 @@ export function Navbar() {
 
       {/* Mobile Dropdown Sheet */}
       {mobileMenuOpen && (
-        <div className="studio-glass mx-auto mt-3 max-w-[1400px] rounded-3xl p-4 shadow-2xl lg:hidden">
+        <div className="studio-glass mx-auto mt-3 max-w-[1400px] rounded-3xl p-4 shadow-xl lg:hidden">
           <div className="grid grid-cols-1 gap-2">
             <button
               type="button"
               onClick={() => goHomeSection()}
-              className="flex items-center justify-between rounded-2xl px-4 py-3 text-left text-base font-semibold text-[#F4F2EC] hover:bg-white/10"
+              className="flex items-center justify-between rounded-2xl px-4 py-3 text-left text-base font-semibold text-[#121215] hover:bg-[#121215]/5"
             >
               <span>Atelier Home</span>
-              <Sparkle weight="fill" className="h-4 w-4 text-[#C4F53A]" />
+              <Sparkle weight="fill" className="h-4 w-4 text-[#1F44D8]" />
             </button>
             <button
               type="button"
               onClick={() => goHomeSection('artstyles-stage')}
-              className="rounded-2xl px-4 py-3 text-left text-base font-semibold text-[#F4F2EC] hover:bg-white/10"
+              className="rounded-2xl px-4 py-3 text-left text-base font-semibold text-[#121215] hover:bg-[#121215]/5"
             >
               4 Signature Artstyles
             </button>
@@ -248,7 +248,7 @@ export function Navbar() {
                 setMobileMenuOpen(false);
                 navigate({ name: 'shop', filterStyle: 'all' });
               }}
-              className="rounded-2xl px-4 py-3 text-left text-base font-semibold text-[#F4F2EC] hover:bg-white/10"
+              className="rounded-2xl px-4 py-3 text-left text-base font-semibold text-[#121215] hover:bg-[#121215]/5"
             >
               Shop All Artworks ({ART_PRODUCTS.length})
             </button>
@@ -258,7 +258,7 @@ export function Navbar() {
                 setMobileMenuOpen(false);
                 navigate({ name: 'cart' });
               }}
-              className="rounded-2xl px-4 py-3 text-left text-base font-semibold text-[#F4F2EC] hover:bg-white/10"
+              className="rounded-2xl px-4 py-3 text-left text-base font-semibold text-[#121215] hover:bg-[#121215]/5"
             >
               Collector Bag ({cartCount})
             </button>
@@ -268,7 +268,7 @@ export function Navbar() {
                 setMobileMenuOpen(false);
                 navigate({ name: 'checkout' });
               }}
-              className="rounded-2xl bg-[#C4F53A] px-4 py-3 text-center text-base font-bold text-[#0A0A0C]"
+              className="rounded-2xl bg-[#1F44D8] px-4 py-3 text-center text-base font-bold text-white"
             >
               Express Checkout
             </button>

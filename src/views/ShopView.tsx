@@ -65,22 +65,22 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
   }, [selectedStyle, selectedMedium, savedOnly, wishlist, searchQuery, sortBy]);
 
   return (
-    <div data-agent="shop-page" className="min-h-[100dvh] pt-28 pb-24">
+    <div data-agent="shop-page" className="min-h-[100dvh] bg-[#F6F5F0] pt-28 pb-24 text-[#121215]">
       <div className="mx-auto max-w-[1400px] px-4 md:px-8">
         {/* Top Masthead */}
-        <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-[#121215]/10 pb-10 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono-label text-xs tracking-[0.2em] text-[#C4F53A] uppercase">
+            <p className="font-mono-label text-xs font-bold tracking-[0.2em] text-[#1F44D8] uppercase">
               ATELIER CATALOG · DROP 07 EDITIONS
             </p>
             <h1
               id="view-heading"
               tabIndex={-1}
-              className="mt-3 font-display text-4xl leading-none font-extrabold tracking-tight text-[#F4F2EC] focus:outline-none sm:text-6xl"
+              className="mt-3 font-display text-4xl leading-none font-extrabold tracking-tight text-[#121215] focus:outline-none sm:text-6xl"
             >
               Collect Bacich Artstyles.
             </h1>
-            <p className="mt-3 max-w-[58ch] text-base text-[#9E9A91]">
+            <p className="mt-3 max-w-[58ch] text-base text-[#5A5852]">
               Every original canvas, 3D shadow crate, and numbered print ships direct from David Bacich&apos;s studio with a serialized holographic Certificate of Authenticity.
             </p>
           </div>
@@ -90,8 +90,8 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
             <label htmlFor="shop-search-input" className="sr-only">
               Search artworks by title, medium, or style
             </label>
-            <div className="flex items-center gap-3 rounded-full border border-white/15 bg-[#131317] px-4 py-3 focus-within:border-[#C4F53A]">
-              <MagnifyingGlass weight="bold" className="h-4 w-4 text-[#9E9A91]" />
+            <div className="flex items-center gap-3 rounded-full border border-[#121215]/15 bg-white px-4 py-3 shadow-xs focus-within:border-[#1F44D8]">
+              <MagnifyingGlass weight="bold" className="h-4 w-4 text-[#5A5852]" />
               <input
                 id="shop-search-input"
                 type="search"
@@ -99,7 +99,7 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search impasto, assemblage, gold leaf..."
-                className="w-full bg-transparent text-sm text-[#F4F2EC] placeholder:text-[#9E9A91] focus:outline-none"
+                className="w-full bg-transparent text-sm text-[#121215] placeholder:text-[#5A5852] focus:outline-none"
               />
             </div>
           </div>
@@ -118,8 +118,8 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
               }}
               className={`rounded-full px-4 py-2 text-xs font-bold tracking-wide uppercase transition active:scale-[0.98] ${
                 selectedStyle === 'all'
-                  ? 'bg-[#C4F53A] text-[#0A0A0C]'
-                  : 'border border-white/15 bg-[#131317] text-[#F4F2EC]/80 hover:border-white/35'
+                  ? 'bg-[#1F44D8] text-white shadow-sm'
+                  : 'border border-[#121215]/12 bg-white text-[#121215]/80 hover:border-[#121215]/30'
               }`}
             >
               All Artstyles ({ART_PRODUCTS.length})
@@ -136,8 +136,8 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
                 }}
                 className={`rounded-full px-4 py-2 text-xs font-bold tracking-wide uppercase transition active:scale-[0.98] ${
                   selectedStyle === col.id
-                    ? 'bg-[#C4F53A] text-[#0A0A0C]'
-                    : 'border border-white/15 bg-[#131317] text-[#F4F2EC]/80 hover:border-white/35'
+                    ? 'bg-[#1F44D8] text-white shadow-sm'
+                    : 'border border-[#121215]/12 bg-white text-[#121215]/80 hover:border-[#121215]/30'
                 }`}
               >
                 <span className="font-mono-label mr-1.5 opacity-65">{col.index}</span>
@@ -147,10 +147,10 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
           </div>
 
           {/* Row 2: Medium Chips + Wishlist Toggle + Sort */}
-          <div className="flex flex-col justify-between gap-4 rounded-3xl border border-white/10 bg-[#131317]/80 p-4 lg:flex-row lg:items-center">
+          <div className="flex flex-col justify-between gap-4 rounded-3xl border border-[#121215]/10 bg-white p-4 shadow-xs lg:flex-row lg:items-center">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="mr-1 inline-flex items-center gap-1.5 font-mono-label text-[11px] text-[#9E9A91] uppercase">
-                <SlidersHorizontal weight="bold" className="h-3.5 w-3.5 text-[#C4F53A]" />
+              <span className="mr-1 inline-flex items-center gap-1.5 font-mono-label text-[11px] text-[#5A5852] uppercase">
+                <SlidersHorizontal weight="bold" className="h-3.5 w-3.5 text-[#1F44D8]" />
                 Medium:
               </span>
               {mediums.map((med) => (
@@ -163,8 +163,8 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
                   }}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition active:scale-[0.98] ${
                     selectedMedium === med
-                      ? 'bg-[#F4F2EC] text-[#0A0A0C]'
-                      : 'bg-[#1C1C22] text-[#F4F2EC]/75 hover:text-[#F4F2EC]'
+                      ? 'bg-[#121215] text-white'
+                      : 'bg-[#F6F5F0] text-[#121215]/75 hover:text-[#121215]'
                   }`}
                 >
                   {med}
@@ -181,8 +181,8 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
                 }}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition active:scale-[0.98] ${
                   savedOnly
-                    ? 'border-[#C4F53A] bg-[#C4F53A]/15 text-[#C4F53A]'
-                    : 'border-white/15 bg-[#1C1C22] text-[#F4F2EC]/80 hover:border-white/30'
+                    ? 'border-[#1F44D8] bg-[#1F44D8]/10 text-[#1F44D8]'
+                    : 'border-[#121215]/12 bg-[#F6F5F0] text-[#121215]/80 hover:border-[#121215]/30'
                 }`}
               >
                 <Heart weight={savedOnly ? 'fill' : 'bold'} className="h-3.5 w-3.5" />
@@ -192,7 +192,7 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
               <div className="flex items-center gap-2">
                 <label
                   htmlFor="shop-sort-select"
-                  className="font-mono-label text-[11px] text-[#9E9A91] uppercase"
+                  className="font-mono-label text-[11px] text-[#5A5852] uppercase"
                 >
                   Sort:
                 </label>
@@ -200,7 +200,7 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
                   id="shop-sort-select"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
-                  className="rounded-full border border-white/15 bg-[#1C1C22] px-4 py-2 text-xs font-semibold text-[#F4F2EC] focus:border-[#C4F53A] focus:outline-none"
+                  className="rounded-full border border-[#121215]/15 bg-[#F6F5F0] px-4 py-2 text-xs font-semibold text-[#121215] focus:border-[#1F44D8] focus:outline-none"
                 >
                   <option value="featured">Curated Order</option>
                   <option value="price-asc">Price: Low to High</option>
@@ -214,12 +214,12 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
 
         {/* Product Grid */}
         {filteredProducts.length === 0 ? (
-          <div className="mt-16 rounded-[32px] border border-white/10 bg-[#131317] p-12 text-center">
-            <Sparkle weight="duotone" className="mx-auto h-10 w-10 text-[#C4F53A]" />
-            <h2 className="mt-4 font-display text-2xl font-bold text-[#F4F2EC]">
+          <div className="mt-16 rounded-[32px] border border-[#121215]/10 bg-white p-12 text-center shadow-xs">
+            <Sparkle weight="duotone" className="mx-auto h-10 w-10 text-[#1F44D8]" />
+            <h2 className="mt-4 font-display text-2xl font-bold text-[#121215]">
               No studio pieces match those filters
             </h2>
-            <p className="mt-2 text-sm text-[#9E9A91]">
+            <p className="mt-2 text-sm text-[#5A5852]">
               Reset your search or explore all four Bacich Artstyle collections.
             </p>
             <button
@@ -230,7 +230,7 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
                 setSavedOnly(false);
                 setSearchQuery('');
               }}
-              className="mt-6 rounded-full bg-[#C4F53A] px-6 py-3 text-xs font-bold text-[#0A0A0C]"
+              className="mt-6 rounded-full bg-[#1F44D8] px-6 py-3 text-xs font-bold text-white"
             >
               Reset All Filters
             </button>
@@ -245,15 +245,15 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
                 <article
                   key={art.id}
                   data-agent={`shop-card-${art.slug}`}
-                  className="group flex flex-col justify-between overflow-hidden rounded-[32px] border border-white/12 bg-[#131317] p-4 transition duration-300 hover:border-[#C4F53A]/45 hover:bg-[#17171D]"
+                  className="group flex flex-col justify-between overflow-hidden rounded-[32px] border border-[#121215]/10 bg-white p-4 shadow-[0_6px_24px_rgba(18,18,21,0.05)] transition duration-300 hover:border-[#1F44D8]/40 hover:shadow-[0_14px_36px_rgba(18,18,21,0.09)]"
                 >
                   <div>
-                    <div className="relative aspect-square w-full overflow-hidden rounded-3xl bg-[#0A0A0C]">
+                    <div className="relative aspect-square w-full overflow-hidden rounded-3xl bg-[#ECEAE2]">
                       <button
                         type="button"
                         data-agent={`open-product-${art.slug}`}
                         onClick={() => navigate({ name: 'product', slug: art.slug }, art.slug)}
-                        className="block h-full w-full text-left focus-visible:ring-2 focus-visible:ring-[#C4F53A] focus-visible:outline-none"
+                        className="block h-full w-full text-left focus-visible:ring-2 focus-visible:ring-[#1F44D8] focus-visible:outline-none"
                       >
                         <img
                           src={art.image}
@@ -268,7 +268,7 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
                       </button>
 
                       <div className="pointer-events-none absolute inset-x-3.5 top-3.5 flex items-center justify-between">
-                        <span className="rounded-full bg-[#0A0A0C]/85 px-3 py-1 font-mono-label text-[10px] font-bold tracking-[0.14em] text-[#F4F2EC] uppercase backdrop-blur-md">
+                        <span className="rounded-full border border-[#121215]/10 bg-white/92 px-3 py-1 font-mono-label text-[10px] font-bold tracking-[0.14em] text-[#121215] uppercase shadow-xs backdrop-blur-md">
                           {art.isOneOfOne
                             ? '1-OF-1 ORIGINAL'
                             : `${art.editionRemaining}/${art.editionTotal} LEFT`}
@@ -278,45 +278,45 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
                           type="button"
                           aria-label={isSaved ? `Unsave ${art.title}` : `Save ${art.title}`}
                           onClick={() => toggleWishlist(art.id)}
-                          className="pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full bg-[#0A0A0C]/85 text-[#F4F2EC] backdrop-blur-md transition hover:text-[#C4F53A] active:scale-95"
+                          className="pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full border border-[#121215]/10 bg-white/92 text-[#121215] shadow-xs backdrop-blur-md transition hover:text-[#1F44D8] active:scale-95"
                         >
                           <Heart
                             weight={isSaved ? 'fill' : 'bold'}
-                            className={`h-4 w-4 ${isSaved ? 'text-[#C4F53A]' : ''}`}
+                            className={`h-4 w-4 ${isSaved ? 'text-[#1F44D8]' : ''}`}
                           />
                         </button>
                       </div>
 
                       {art.bestseller && (
-                        <span className="pointer-events-none absolute bottom-3.5 left-3.5 rounded-full bg-[#C4F53A] px-3 py-1 font-mono-label text-[10px] font-bold text-[#0A0A0C] uppercase">
+                        <span className="pointer-events-none absolute bottom-3.5 left-3.5 rounded-full bg-[#1F44D8] px-3 py-1 font-mono-label text-[10px] font-bold text-white uppercase shadow-sm">
                           COLLECTOR FAVORITE
                         </span>
                       )}
                     </div>
 
                     <div className="mt-4 px-1">
-                      <p className="font-mono-label text-[11px] tracking-[0.15em] text-[#C4F53A] uppercase">
+                      <p className="font-mono-label text-[11px] font-bold tracking-[0.15em] text-[#1F44D8] uppercase">
                         {art.artstyleLabel} · {art.medium}
                       </p>
                       <button
                         type="button"
                         onClick={() => navigate({ name: 'product', slug: art.slug }, art.slug)}
-                        className="mt-1 block text-left font-display text-xl font-bold tracking-tight text-[#F4F2EC] transition hover:text-[#C4F53A]"
+                        className="mt-1 block text-left font-display text-xl font-bold tracking-tight text-[#121215] transition hover:text-[#1F44D8]"
                       >
                         {art.title}
                       </button>
-                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#9E9A91]">
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#5A5852]">
                         {art.subtitle}
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-white/10 px-1 pt-4">
+                  <div className="mt-5 flex items-center justify-between border-t border-[#121215]/10 px-1 pt-4">
                     <div>
-                      <span className="block font-mono-label text-[10px] text-[#9E9A91] uppercase">
+                      <span className="block font-mono-label text-[10px] text-[#5A5852] uppercase">
                         FROM
                       </span>
-                      <span className="font-mono-label text-lg font-bold text-[#F4F2EC]">
+                      <span className="font-mono-label text-lg font-bold text-[#121215]">
                         ${art.basePrice.toLocaleString()}
                       </span>
                     </div>
@@ -326,7 +326,7 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
                         type="button"
                         aria-label={`Customize ${art.title}`}
                         onClick={() => navigate({ name: 'product', slug: art.slug }, art.slug)}
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#1C1C22] text-[#F4F2EC] transition hover:border-[#C4F53A] hover:text-[#C4F53A] active:scale-[0.97]"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#121215]/15 bg-[#F6F5F0] text-[#121215] transition hover:border-[#1F44D8] hover:text-[#1F44D8] active:scale-[0.97]"
                       >
                         <ArrowUpRight weight="bold" className="h-4 w-4" />
                       </button>
@@ -334,7 +334,7 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
                         type="button"
                         data-agent={`shop-add-${art.slug}`}
                         onClick={() => addToCart(art)}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#C4F53A] px-4 py-2.5 text-xs font-bold text-[#0A0A0C] transition hover:bg-[#d2ff59] active:scale-[0.97]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#1F44D8] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#1836B2] active:scale-[0.97]"
                       >
                         <ShoppingBagOpen weight="bold" className="h-4 w-4" />
                         <span>Add</span>

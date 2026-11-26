@@ -16,18 +16,18 @@ function StoreShell() {
 
   return (
     <ClickSpark
-      sparkColor="#C4F53A"
+      sparkColor="#1F44D8"
       sparkSize={10}
       sparkRadius={18}
       sparkCount={8}
       duration={420}
       disabled={!!reduceMotion}
     >
-      <div className="relative min-h-[100dvh] bg-[#0A0A0C] text-[#F4F2EC]">
-        {/* Fixed subtle SVG fractal film grain overlay (pointer-events-none GPU-safe) */}
+      <div className="relative min-h-[100dvh] bg-[#F6F5F0] text-[#121215]">
+        {/* Fixed subtle SVG cotton-paper grain overlay (pointer-events-none GPU-safe) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-50 opacity-[0.04]"
+          className="pointer-events-none fixed inset-0 z-50 opacity-[0.035] mix-blend-multiply"
           style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
           }}
@@ -51,9 +51,9 @@ function StoreShell() {
           <div
             role="status"
             aria-live="polite"
-            className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[#C4F53A]/45 bg-[#131317]/95 px-5 py-2.5 text-xs font-semibold text-[#F4F2EC] shadow-2xl backdrop-blur-xl"
+            className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[#121215]/15 bg-white/95 px-5 py-2.5 text-xs font-semibold text-[#121215] shadow-[0_12px_36px_rgba(18,18,21,0.14)] backdrop-blur-xl"
           >
-            <span className="mr-2 text-[#C4F53A]">✦</span>
+            <span className="mr-2 text-[#1F44D8]">✦</span>
             {toastMessage}
           </div>
         )}

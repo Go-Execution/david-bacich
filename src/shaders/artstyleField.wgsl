@@ -58,12 +58,10 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
   var accentMask = 0.0;
 
   if (params.mode < 0.5) {
-    // Mode 0: Chromatic Riot (chunky impasto swirls)
     let q = vec2f(fbm(p + vec2f(t, -t * 0.6)), fbm(p + vec2f(4.2, 1.3 - t * 0.5)));
     pattern = fbm(p * 1.4 + 2.6 * q);
     accentMask = smoothstep(0.56, 0.74, sin(pattern * 11.0 + t * 2.0) * 0.5 + 0.5);
   } else if (params.mode < 1.5) {
-    // Mode 1: Outside The Crate (compartmentalized geometric box grid)
     let cell = floor(p * 3.2);
     let local = fract(p * 3.2) - 0.5;
     let id = hash21(cell);
@@ -73,28 +71,24 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
     pattern = clamp(ring * (0.35 + 0.65 * id), 0.0, 1.0);
     accentMask = inner * wave;
   } else if (params.mode < 2.5) {
-    // Mode 2: Acid Botanicals (organic leaf vein interference)
-    let r = length(p);
     let theta = atan2(p.y, p.x);
     let veins = abs(sin(theta * 5.0 + fbm(p * 2.0 + t) * 4.5));
     pattern = fbm(p * 1.8 - vec2f(0.0, t * 0.8)) * 0.7 + veins * 0.35;
     accentMask = smoothstep(0.78, 0.94, veins);
   } else {
-    // Mode 3: Riso & Holo Editions (halftone diffraction waves)
     let dots = sin(p.x * 28.0 + t * 3.0) * sin(p.y * 28.0 - t * 2.4);
     let band = fbm(p * 1.5 + vec2f(t * 0.7, t * 0.4));
     pattern = band;
     accentMask = smoothstep(0.25, 0.75, dots * band + 0.35);
   }
 
-  let baseDark = vec3f(0.039, 0.039, 0.047);
-  var col = mix(baseDark, params.c1.rgb, smoothstep(0.18, 0.78, pattern) * 0.85);
-  col = mix(col, params.c2.rgb, smoothstep(0.45, 0.88, pattern) * 0.72);
-  col = mix(col, params.c3.rgb, accentMask * 0.78);
+  let paper = vec3f(0.965, 0.961, 0.941);
+  var col = mix(paper, params.c1.rgb, smoothstep(0.18, 0.78, pattern) * 0.55);
+  col = mix(col, params.c2.rgb, smoothstep(0.45, 0.88, pattern) * 0.48);
+  col = mix(col, params.c3.rgb, accentMask * 0.42);
 
-  // Subtle vignette so foreground cards & typography remain crystal clear
   let vig = 1.0 - smoothstep(0.45, 1.55, length((uv - 0.5) * 1.6));
-  col = mix(baseDark, col, 0.38 + 0.62 * vig);
+  col = mix(paper, col, 0.45 + 0.55 * vig);
 
   return vec4f(col, 1.0);
 }
