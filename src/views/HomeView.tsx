@@ -23,7 +23,6 @@ import { VgpuArtstyleCanvas } from '../components/VgpuArtstyleCanvas';
 import {
   ART_PRODUCTS,
   ARTSTYLE_COLLECTIONS,
-  BACICH_STICKER_SVG,
   COLLECTOR_REVIEWS,
 } from '../data/catalog';
 import { useStore } from '../context/StoreContext';
@@ -211,13 +210,13 @@ export function HomeView() {
                 }
               />
 
-              {/* Interactive Draggable & Peelable Collector Sticker (React Bits StickerPeel) */}
+              {/* Interactive Draggable & Peelable Collector Sticker (Official BA Mark) */}
               <div
-                title="Peel or drag this holographic studio sticker!"
+                title="Peel or drag this holographic Bacich Arts sticker!"
                 className="absolute -top-7 right-2 z-20 hidden sm:block"
               >
                 <StickerPeel
-                  imageSrc={BACICH_STICKER_SVG}
+                  imageSrc="/logo-mark.png"
                   width={124}
                   rotate={14}
                   finish="holo"

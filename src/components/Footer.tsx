@@ -26,6 +26,11 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left Studio Column */}
           <div className="lg:col-span-5">
+            <img
+              src="/logo.png"
+              alt="Bacich Arts · Artstyles Atelier"
+              className="mb-5 h-12 w-auto object-contain sm:h-14"
+            />
             <div className="inline-flex items-center gap-2 rounded-full border border-[#121215]/12 bg-white px-3.5 py-1.5 shadow-xs">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#1F44D8]" />
               <span className="font-mono-label text-[10px] tracking-[0.18em] text-[#121215]/85 uppercase">

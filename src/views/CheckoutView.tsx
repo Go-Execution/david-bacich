@@ -116,8 +116,12 @@ export function CheckoutView() {
             {/* Digital Certificate of Authenticity Preview Stub */}
             <div className="mt-8 rounded-3xl border border-dashed border-[#1F44D8]/40 bg-[#F6F5F0] p-6">
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2 font-mono-label text-xs font-bold text-[#1F44D8]">
-                  <SealCheck weight="fill" className="h-5 w-5" />
+                <span className="flex items-center gap-2.5 font-mono-label text-xs font-bold text-[#1F44D8]">
+                  <img
+                    src="/logo-mark.png"
+                    alt="Bacich Arts Emblem"
+                    className="h-7 w-7 object-contain"
+                  />
                   STUDIO CERTIFICATE OF AUTHENTICITY
                 </span>
                 <span className="font-mono-label text-[11px] text-[#5A5852]">

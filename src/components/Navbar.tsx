@@ -48,29 +48,19 @@ export function Navbar() {
       className="fixed inset-x-0 top-0 z-40 px-4 pt-4 md:px-8 md:pt-6"
     >
       <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4">
-        {/* Brand Monogram Pill */}
+        {/* Official Bacich Arts Logo Pill */}
         <button
           type="button"
           data-agent="brand-home-trigger"
           onClick={() => goHomeSection()}
-          className="studio-glass group flex items-center gap-3 rounded-full py-2 pr-5 pl-2.5 text-left transition duration-200 hover:border-[#1F44D8]/45 hover:bg-white active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#1F44D8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F5F0] focus-visible:outline-none"
+          aria-label="Bacich Arts - Artstyles Atelier Home"
+          className="studio-glass group flex items-center rounded-full px-3.5 py-1.5 text-left transition duration-200 hover:border-[#1F44D8]/45 hover:bg-white active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#1F44D8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F5F0] focus-visible:outline-none sm:px-4 sm:py-2"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1F44D8] text-white transition-transform duration-300 group-hover:rotate-[-10deg]">
-            <svg viewBox="0 0 32 32" className="h-5 w-5" aria-hidden="true">
-              <path
-                d="M7 25L14 7h6l-3.5 8H22L12 26l2.5-8H9.5L7 25z"
-                fill="currentColor"
-              />
-            </svg>
-          </span>
-          <span className="flex flex-col leading-none">
-            <span className="font-display text-base font-extrabold tracking-tight text-[#121215]">
-              BACICH<sup className="ml-0.5 text-[10px] font-bold text-[#1F44D8]">®</sup>
-            </span>
-            <span className="font-mono-label text-[9px] tracking-[0.2em] text-[#5A5852] uppercase">
-              ARTSTYLES ATELIER
-            </span>
-          </span>
+          <img
+            src="/logo.png"
+            alt="Bacich Arts · Artstyles Atelier"
+            className="h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:h-10"
+          />
         </button>
 
         {/* Center Navigation Pill (Desktop) */}
