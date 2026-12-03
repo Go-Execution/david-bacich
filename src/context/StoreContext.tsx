@@ -132,19 +132,12 @@ export function computeUnitPrice(product: ArtProduct, editionId: string, frameId
   frameLabel: string;
 } {
   const frame = FRAME_OPTIONS.find((f) => f.id === frameId) ?? FRAME_OPTIONS[0];
-  if (product.isOneOfOne || product.medium === 'Collector Pack' || product.medium === 'Sculptural Object') {
-    return {
-      unitPrice: Math.round(product.basePrice + frame.priceDelta),
-      editionLabel: product.isOneOfOne ? '1-of-1 Studio Original' : `Limited Edition (${product.editionTotal})`,
-      dimensions: product.dimensions,
-      frameLabel: frame.label,
-    };
-  }
   const edition = EDITION_OPTIONS.find((e) => e.id === editionId) ?? EDITION_OPTIONS[0];
+  const baseTierPrice = edition.id === 'original' ? product.originalPrice : product.basePrice;
   return {
-    unitPrice: Math.round(product.basePrice * edition.priceMultiplier + frame.priceDelta),
+    unitPrice: Math.round(baseTierPrice + frame.priceDelta),
     editionLabel: edition.label,
-    dimensions: edition.dimensions,
+    dimensions: edition.id === 'original' ? `${product.dimensions} · 1-of-1 Original` : product.dimensions,
     frameLabel: frame.label,
   };
 }
@@ -178,7 +171,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
-      const saved = localStorage.getItem('bacich_cart_v1');
+      const saved = localStorage.getItem('bacich_cart_v2');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
@@ -186,17 +179,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     } catch {
       // ignore storage errors
     }
-    // Seed 1 signature print so first-time testers can also test Cart & Checkout immediately if desired
-    const starter = ART_PRODUCTS[3]; // Syncopated Checkers Vol. II ($260)
-    const pricing = computeUnitPrice(starter, 'studio-print', 'obsidian-gallery');
+    const starter = ART_PRODUCTS[0];
+    const pricing = computeUnitPrice(starter, 'normal', 'unframed');
     return [
       {
-        key: `${starter.id}:studio-print:obsidian-gallery`,
+        key: `${starter.id}:normal:unframed`,
         product: starter,
-        editionId: 'studio-print',
+        editionId: 'normal',
         editionLabel: pricing.editionLabel,
         dimensions: pricing.dimensions,
-        frameId: 'obsidian-gallery',
+        frameId: 'unframed',
         frameLabel: pricing.frameLabel,
         unitPrice: pricing.unitPrice,
         quantity: 1,
@@ -220,7 +212,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem('bacich_cart_v1', JSON.stringify(cart));
+      localStorage.setItem('bacich_cart_v2', JSON.stringify(cart));
     } catch {
       // ignore
     }
@@ -323,17 +315,18 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       product: ArtProduct,
       options?: { editionId?: string; frameId?: string; quantity?: number; openDrawer?: boolean }
     ) => {
-      const editionId = options?.editionId ?? 'studio-print';
+      const editionId = options?.editionId ?? 'normal';
       const frameId = options?.frameId ?? 'unframed';
       const qty = options?.quantity ?? 1;
       const shouldOpen = options?.openDrawer ?? true;
       const key = `${product.id}:${editionId}:${frameId}`;
       const pricing = computeUnitPrice(product, editionId, frameId);
+      const isOriginal = editionId === 'original';
 
       setCart((prev) => {
         const existing = prev.find((item) => item.key === key);
         if (existing) {
-          const maxQty = product.isOneOfOne ? 1 : product.editionRemaining;
+          const maxQty = isOriginal ? 1 : product.editionRemaining;
           return prev.map((item) =>
             item.key === key
               ? { ...item, quantity: Math.min(maxQty, item.quantity + qty) }
@@ -351,7 +344,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             frameId,
             frameLabel: pricing.frameLabel,
             unitPrice: pricing.unitPrice,
-            quantity: product.isOneOfOne ? 1 : qty,
+            quantity: isOriginal ? 1 : qty,
           },
         ];
       });

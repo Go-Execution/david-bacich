@@ -13,7 +13,7 @@ import {
 import { useStore } from '../context/StoreContext';
 import { ART_PRODUCTS } from '../data/catalog';
 
-const FREE_CRATE_THRESHOLD = 500;
+const FREE_CRATE_THRESHOLD = 150;
 
 export function CartView() {
   const {
@@ -216,22 +216,22 @@ export function CartView() {
                     />
                     <div>
                       <p className="font-mono-label text-[10px] font-bold text-[#1F44D8] uppercase">
-                        STUDIO EPHEMERA ADD-ON
+                        COMPANION STUDIO PRINT
                       </p>
                       <p className="font-display text-base font-bold text-[#121215]">
                         {collectorPack.title}
                       </p>
                       <p className="text-xs text-[#5A5852]">
-                        Signed 12x12 mini riso + 3 holo art cards + 5 vinyl studio stickers
+                        Add the Normal Picture archival cotton-rag edition to complete your gallery wall
                       </p>
                     </div>
                   </div>
                   <button
                     type="button"
-                    onClick={() => addToCart(collectorPack, { openDrawer: false })}
+                    onClick={() => addToCart(collectorPack, { editionId: 'normal', openDrawer: false })}
                     className="shrink-0 rounded-full border border-[#1F44D8] bg-[#1F44D8]/10 px-5 py-2.5 text-xs font-bold text-[#1F44D8] transition hover:bg-[#1F44D8] hover:text-white"
                   >
-                    Add Folio +$115
+                    Add Normal Print +$65
                   </button>
                 </div>
               )}

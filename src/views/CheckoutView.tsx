@@ -10,7 +10,7 @@ import {
 } from '@phosphor-icons/react';
 import { useStore } from '../context/StoreContext';
 
-const FREE_CRATE_THRESHOLD = 500;
+const FREE_CRATE_THRESHOLD = 150;
 
 export function CheckoutView() {
   const {

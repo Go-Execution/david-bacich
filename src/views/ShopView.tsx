@@ -37,7 +37,7 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
     setSelectedStyle(initialStyle);
   }, [initialStyle]);
 
-  const mediums = ['All', 'Original Canvas', '3D Assemblage', 'Signed Risograph', 'Sculptural Object', 'Collector Pack'];
+  const mediums = ['All', 'Watercolor & Ink', 'Urban Watercolor', 'Notebook Sketch', 'Botanical Wash'];
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -314,10 +314,10 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
                   <div className="mt-5 flex items-center justify-between border-t border-[#121215]/10 px-1 pt-4">
                     <div>
                       <span className="block font-mono-label text-[10px] text-[#5A5852] uppercase">
-                        FROM
+                        NORMAL / ORIGINAL
                       </span>
                       <span className="font-mono-label text-lg font-bold text-[#121215]">
-                        ${art.basePrice.toLocaleString()}
+                        ${art.basePrice} <span className="text-xs font-normal text-[#5A5852]">/ ${art.originalPrice}</span>
                       </span>
                     </div>
 

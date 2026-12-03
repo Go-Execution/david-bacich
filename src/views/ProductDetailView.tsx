@@ -36,29 +36,23 @@ export function ProductDetailView({ slug }: { slug: string }) {
     [slug]
   );
 
-  const [editionId, setEditionId] = useState<string>('studio-print');
-  const [frameId, setFrameId] = useState<string>(
-    product.isOneOfOne ? 'obsidian-gallery' : 'unframed'
-  );
+  const [editionId, setEditionId] = useState<'normal' | 'original'>('normal');
+  const [frameId, setFrameId] = useState<string>('unframed');
   const [quantity, setQuantity] = useState<number>(1);
   const [previewMode, setPreviewMode] = useState<PreviewMode>('studio');
 
   useEffect(() => {
-    setEditionId('studio-print');
-    setFrameId(product.isOneOfOne ? 'obsidian-gallery' : 'unframed');
+    setEditionId('normal');
+    setFrameId('unframed');
     setQuantity(1);
     setPreviewMode('studio');
-  }, [product.id, product.isOneOfOne]);
+  }, [product.id]);
 
   const selectedFrame = FRAME_OPTIONS.find((f) => f.id === frameId) ?? FRAME_OPTIONS[0];
   const pricing = computeUnitPrice(product, editionId, frameId);
   const isSaved = wishlist.includes(product.id);
-  const showEditionSelector =
-    !product.isOneOfOne &&
-    product.medium !== 'Collector Pack' &&
-    product.medium !== 'Sculptural Object';
-  const showFrameSelector =
-    product.medium !== 'Collector Pack' && product.medium !== 'Sculptural Object';
+  const showEditionSelector = true;
+  const showFrameSelector = true;
 
   const relatedWorks = useMemo(
     () => ART_PRODUCTS.filter((p) => p.id !== product.id).slice(0, 3),
@@ -284,7 +278,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
                   </span>
                 </div>
                 <span className="font-mono-label text-xs font-bold text-[#121215]/75">
-                  {pricing.unitPrice >= 500 ? 'FREE ART CRATE' : 'INSURED STUDIO TUBE'}
+                  {pricing.unitPrice >= 150 ? 'FREE STUDIO SHIPPING' : 'INSURED ARCHIVAL MAILER'}
                 </span>
               </div>
 
@@ -298,16 +292,16 @@ export function ProductDetailView({ slug }: { slug: string }) {
                 </p>
               </div>
 
-              {/* Edition Selector (for Prints / Multiples) */}
+              {/* Picture Type Selector (Normal $65 vs Original $150) */}
               {showEditionSelector && (
                 <div className="mt-7">
                   <h2 className="font-mono-label text-[11px] tracking-[0.18em] text-[#5A5852] uppercase">
-                    1. Select Edition Size
+                    1. Select Picture Type
                   </h2>
                   <div className="mt-3 space-y-2.5">
                     {EDITION_OPTIONS.map((opt) => {
                       const active = editionId === opt.id;
-                      const optPrice = Math.round(product.basePrice * opt.priceMultiplier);
+                      const optPrice = opt.fixedPrice;
                       return (
                         <button
                           key={opt.id}
@@ -316,6 +310,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
                           onClick={() => {
                             sfxBoop();
                             setEditionId(opt.id);
+                            if (opt.id === 'original') setQuantity(1);
                           }}
                           className={`flex w-full items-center justify-between rounded-2xl border p-4 text-left transition active:scale-[0.99] ${
                             active
@@ -329,7 +324,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
                             </p>
                             <p className="mt-0.5 text-xs text-[#5A5852]">{opt.note}</p>
                           </div>
-                          <span className="font-mono-label text-sm font-bold text-[#121215]">
+                          <span className="font-mono-label text-sm font-bold text-[#1F44D8]">
                             ${optPrice.toLocaleString()}
                           </span>
                         </button>

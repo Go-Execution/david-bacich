@@ -117,7 +117,7 @@ export function HomeView() {
 
             {/* 3. Subtext (<= 20 words) */}
             <p className="mt-6 max-w-[46ch] text-base leading-relaxed text-[#5A5852] sm:text-lg">
-              David Bacich crafts funky neo-pop canvases, 3D shadow-box assemblages, and gold-leaf botanicals sold direct from his studio.
+              David Bacich crafts expressive ink and watercolor studies, harbor scenes, and sunlit streetscapes. Normal Picture $65, Signed Original $150.
             </p>
 
             {/* 4. CTAs (1 Primary + 1 Secondary) */}
@@ -180,7 +180,7 @@ export function HomeView() {
                   <div className="pointer-events-none flex h-full w-full flex-col justify-between p-5">
                     <div className="flex items-center justify-between">
                       <span className="rounded-full border border-[#121215]/12 bg-white/92 px-3.5 py-1.5 font-mono-label text-[10px] font-bold tracking-[0.16em] text-[#1F44D8] uppercase shadow-sm backdrop-blur-md">
-                        1-OF-1 ORIGINAL · {heroPiece.coaCode}
+                        NORMAL $65 · ORIGINAL $150
                       </span>
                     </div>
 
@@ -190,7 +190,7 @@ export function HomeView() {
                           {heroPiece.title}
                         </p>
                         <p className="font-mono-label text-xs text-[#5A5852]">
-                          {heroPiece.dimensions} · ${heroPiece.basePrice.toLocaleString()}
+                          Normal ${heroPiece.basePrice} · Original ${heroPiece.originalPrice}
                         </p>
                       </div>
                       <button
@@ -198,7 +198,7 @@ export function HomeView() {
                         data-agent="hero-quick-add"
                         onClick={(e) => {
                           e.stopPropagation();
-                          addToCart(heroPiece, { frameId: 'obsidian-gallery' });
+                          addToCart(heroPiece, { editionId: 'original', frameId: 'unframed' });
                         }}
                         className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-[#1F44D8] px-4 text-xs font-bold text-white transition hover:bg-[#1836B2] active:scale-[0.97]"
                       >
@@ -256,7 +256,7 @@ export function HomeView() {
           </div>
 
           <CurvedLoop
-            marqueeText="BACICH ARTSTYLES · 1-OF-1 IMPASTO CANVASES · 3D SHADOW CRATES · 24K GOLD-LEAF BOTANICALS · SIGNED RISOGRAPHS"
+            marqueeText="BACICH ARTSTYLES · NORMAL PICTURE $65 · ORIGINAL PICTURE $150 · EXPRESSIVE WATERCOLOR & INK · SIGNED STUDIO EDITIONS"
             separator="✦"
             separatorColor="#1F44D8"
             shape="wave"
@@ -325,12 +325,13 @@ export function HomeView() {
               <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#121215]/10 pt-4">
                 <div>
                   <span className="block font-mono-label text-[10px] text-[#5A5852] uppercase">
-                    {activeDeckPiece.isOneOfOne
-                      ? '1-OF-1 ORIGINAL'
-                      : `${activeDeckPiece.editionRemaining} OF ${activeDeckPiece.editionTotal} REMAINING`}
+                    NORMAL PICTURE / ORIGINAL
                   </span>
                   <span className="font-mono-label text-2xl font-bold text-[#121215]">
-                    ${activeDeckPiece.basePrice.toLocaleString()}
+                    ${activeDeckPiece.basePrice}{' '}
+                    <span className="text-sm font-normal text-[#5A5852]">
+                      / ${activeDeckPiece.originalPrice}
+                    </span>
                   </span>
                 </div>
 
@@ -368,7 +369,7 @@ export function HomeView() {
                 ✦ SIGNED HOLO COA
               </span>
               <span className="rounded-full border border-[#121215]/10 bg-white/80 px-3 py-1 font-mono-label text-[10px] text-[#121215]/80">
-                ✦ FREE WOOD CRATE $500+
+                ✦ FREE SHIPPING $150+
               </span>
             </div>
           </div>
@@ -648,7 +649,10 @@ export function HomeView() {
 
                     <div className="flex shrink-0 items-center gap-3">
                       <span className="font-mono-label text-xl font-bold text-[#121215]">
-                        ${art.basePrice.toLocaleString()}
+                        ${art.basePrice}
+                        <span className="ml-1 text-xs font-normal text-[#5A5852]">
+                          / ${art.originalPrice}
+                        </span>
                       </span>
                       <button
                         type="button"
@@ -790,11 +794,11 @@ export function HomeView() {
                   type="button"
                   onClick={() => {
                     sfxBoop();
-                    navigate({ name: 'product', slug: 'thinking-outside-crate-09' }, 'thinking-outside-crate-09');
+                    navigate({ name: 'product', slug: 'waterfront-cafe-lights-26' }, 'waterfront-cafe-lights-26');
                   }}
                   className="rounded-full border border-[#121215]/15 bg-[#F6F5F0] px-6 py-4 text-sm font-semibold text-[#121215] transition hover:border-[#121215]/35 active:scale-[0.98]"
                 >
-                  Inspect 3D Crate IX
+                  Inspect Waterfront Lights
                 </button>
               </div>
             </div>
