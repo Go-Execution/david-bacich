@@ -20,6 +20,7 @@ import CurvedLoop from '../components/react-bits/CurvedLoop';
 import BounceCards from '../components/react-bits/BounceCards';
 import Magnet from '../components/react-bits/Magnet';
 import { VgpuArtstyleCanvas } from '../components/VgpuArtstyleCanvas';
+import { VariantToggle, type PictureVariant } from '../components/VariantToggle';
 import {
   ART_PRODUCTS,
   ARTSTYLE_COLLECTIONS,
@@ -40,6 +41,13 @@ export function HomeView() {
   const [activeStyleIndex, setActiveStyleIndex] = useState(0);
   const [selectedDeckIndex, setSelectedDeckIndex] = useState(0);
   const [isCompactDeck, setIsCompactDeck] = useState(false);
+  const [cardVariants, setCardVariants] = useState<Record<string, PictureVariant>>({});
+
+  const getVariant = (id: string): PictureVariant => cardVariants[id] ?? 'normal';
+  const setVariant = (id: string, next: PictureVariant) => {
+    sfxBoop();
+    setCardVariants((prev) => ({ ...prev, [id]: next }));
+  };
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px)');
@@ -180,31 +188,53 @@ export function HomeView() {
                   <div className="pointer-events-none flex h-full w-full flex-col justify-between p-5">
                     <div className="flex items-center justify-between">
                       <span className="rounded-full border border-[#121215]/12 bg-white/92 px-3.5 py-1.5 font-mono-label text-[10px] font-bold tracking-[0.16em] text-[#1F44D8] uppercase shadow-sm backdrop-blur-md">
-                        NORMAL $65 · ORIGINAL $150
+                        {getVariant(`hero-${heroPiece.id}`) === 'original'
+                          ? `1-OF-1 ORIGINAL · ${heroPiece.coaCode}`
+                          : `NORMAL PRINT · ${heroPiece.coaCode}`}
                       </span>
                     </div>
 
-                    <div className="pointer-events-auto flex items-center justify-between gap-3 rounded-2xl border border-[#121215]/12 bg-white/92 p-4 shadow-lg backdrop-blur-xl">
-                      <div>
-                        <p className="font-display text-lg font-bold text-[#121215]">
-                          {heroPiece.title}
-                        </p>
-                        <p className="font-mono-label text-xs text-[#5A5852]">
-                          Normal ${heroPiece.basePrice} · Original ${heroPiece.originalPrice}
-                        </p>
+                    <div className="pointer-events-auto space-y-2.5 rounded-2xl border border-[#121215]/12 bg-white/94 p-3.5 shadow-lg backdrop-blur-xl">
+                      <VariantToggle
+                        compact
+                        productSlug={`hero-${heroPiece.slug}`}
+                        value={getVariant(`hero-${heroPiece.id}`)}
+                        onChange={(v) => setVariant(`hero-${heroPiece.id}`, v)}
+                      />
+                      <div className="flex items-center justify-between gap-3">
+                        <div>
+                          <p className="font-display text-base font-bold text-[#121215]">
+                            {heroPiece.title}
+                          </p>
+                          <p className="font-mono-label text-xs font-bold text-[#1F44D8]">
+                            $
+                            {getVariant(`hero-${heroPiece.id}`) === 'original'
+                              ? heroPiece.originalPrice
+                              : heroPiece.basePrice}{' '}
+                            <span className="font-normal text-[#5A5852]">
+                              ·{' '}
+                              {getVariant(`hero-${heroPiece.id}`) === 'original'
+                                ? 'Original Picture'
+                                : 'Normal Picture'}
+                            </span>
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          data-agent="hero-quick-add"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            addToCart(heroPiece, {
+                              editionId: getVariant(`hero-${heroPiece.id}`),
+                              frameId: 'unframed',
+                            });
+                          }}
+                          className="flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-[#1F44D8] px-4 text-xs font-bold text-white transition hover:bg-[#1836B2] active:scale-[0.97]"
+                        >
+                          <ShoppingBagOpen weight="bold" className="h-4 w-4" />
+                          <span>Collect</span>
+                        </button>
                       </div>
-                      <button
-                        type="button"
-                        data-agent="hero-quick-add"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          addToCart(heroPiece, { editionId: 'original', frameId: 'unframed' });
-                        }}
-                        className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-[#1F44D8] px-4 text-xs font-bold text-white transition hover:bg-[#1836B2] active:scale-[0.97]"
-                      >
-                        <ShoppingBagOpen weight="bold" className="h-4 w-4" />
-                        <span>Collect</span>
-                      </button>
                     </div>
                   </div>
                 }
@@ -322,16 +352,26 @@ export function HomeView() {
                 {activeDeckPiece.subtitle}
               </p>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#121215]/10 pt-4">
+              <div className="mt-4">
+                <VariantToggle
+                  productSlug={`deck-${activeDeckPiece.slug}`}
+                  value={getVariant(`deck-${activeDeckPiece.id}`)}
+                  onChange={(v) => setVariant(`deck-${activeDeckPiece.id}`, v)}
+                />
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[#121215]/10 pt-4">
                 <div>
                   <span className="block font-mono-label text-[10px] text-[#5A5852] uppercase">
-                    NORMAL PICTURE / ORIGINAL
+                    {getVariant(`deck-${activeDeckPiece.id}`) === 'original'
+                      ? 'ORIGINAL PICTURE · 1-OF-1'
+                      : 'NORMAL PICTURE · ARCHIVAL PRINT'}
                   </span>
                   <span className="font-mono-label text-2xl font-bold text-[#121215]">
-                    ${activeDeckPiece.basePrice}{' '}
-                    <span className="text-sm font-normal text-[#5A5852]">
-                      / ${activeDeckPiece.originalPrice}
-                    </span>
+                    $
+                    {getVariant(`deck-${activeDeckPiece.id}`) === 'original'
+                      ? activeDeckPiece.originalPrice
+                      : activeDeckPiece.basePrice}
                   </span>
                 </div>
 
@@ -339,7 +379,11 @@ export function HomeView() {
                   <button
                     type="button"
                     data-agent="deck-quick-collect"
-                    onClick={() => addToCart(activeDeckPiece)}
+                    onClick={() =>
+                      addToCart(activeDeckPiece, {
+                        editionId: getVariant(`deck-${activeDeckPiece.id}`),
+                      })
+                    }
                     className="inline-flex items-center gap-2 rounded-full bg-[#1F44D8] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#1836B2] active:scale-[0.97]"
                   >
                     <ShoppingBagOpen weight="bold" className="h-4 w-4" />
@@ -631,8 +675,8 @@ export function HomeView() {
                     </div>
                   </div>
 
-                  {/* Card Info & Instant Actions */}
-                  <div className="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                  {/* Card Info, Variant Toggle & Instant Actions */}
+                  <div className="mt-5 space-y-4">
                     <div className="min-w-0">
                       <p className="font-mono-label text-[11px] font-bold tracking-[0.16em] text-[#1F44D8] uppercase">
                         {art.artstyleLabel} · {art.medium}
@@ -647,17 +691,25 @@ export function HomeView() {
                       <p className="mt-1 text-sm text-[#5A5852]">{art.dimensions}</p>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-3">
-                      <span className="font-mono-label text-xl font-bold text-[#121215]">
-                        ${art.basePrice}
-                        <span className="ml-1 text-xs font-normal text-[#5A5852]">
-                          / ${art.originalPrice}
+                    <VariantToggle
+                      productSlug={art.slug}
+                      value={getVariant(art.id)}
+                      onChange={(v) => setVariant(art.id, v)}
+                    />
+
+                    <div className="flex items-center justify-between gap-3 pt-1">
+                      <div>
+                        <span className="block font-mono-label text-[10px] text-[#5A5852] uppercase">
+                          {getVariant(art.id) === 'original' ? 'ORIGINAL PICTURE' : 'NORMAL PICTURE'}
                         </span>
-                      </span>
+                        <span className="font-mono-label text-2xl font-bold text-[#121215]">
+                          ${getVariant(art.id) === 'original' ? art.originalPrice : art.basePrice}
+                        </span>
+                      </div>
                       <button
                         type="button"
                         data-agent={`quick-add-${art.slug}`}
-                        onClick={() => addToCart(art)}
+                        onClick={() => addToCart(art, { editionId: getVariant(art.id) })}
                         className="inline-flex items-center gap-2 rounded-full bg-[#1F44D8] px-5 py-3 text-xs font-bold text-white transition duration-200 hover:bg-[#1836B2] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[#1F44D8] focus-visible:outline-none"
                       >
                         <ShoppingBagOpen weight="bold" className="h-4 w-4" />

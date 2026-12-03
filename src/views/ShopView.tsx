@@ -13,6 +13,7 @@ import {
   type ArtProduct,
   type ArtstyleId,
 } from '../data/catalog';
+import { VariantToggle, type PictureVariant } from '../components/VariantToggle';
 import { useStore } from '../context/StoreContext';
 
 type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'scarcity';
@@ -32,6 +33,13 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
   const [searchQuery, setSearchQuery] = useState('');
   const [savedOnly, setSavedOnly] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>('featured');
+  const [cardVariants, setCardVariants] = useState<Record<string, PictureVariant>>({});
+
+  const getVariant = (id: string): PictureVariant => cardVariants[id] ?? 'normal';
+  const setVariant = (id: string, next: PictureVariant) => {
+    sfxBoop();
+    setCardVariants((prev) => ({ ...prev, [id]: next }));
+  };
 
   useEffect(() => {
     setSelectedStyle(initialStyle);
@@ -311,13 +319,21 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
                     </div>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-[#121215]/10 px-1 pt-4">
+                  <div className="mt-4 px-1">
+                    <VariantToggle
+                      productSlug={art.slug}
+                      value={getVariant(art.id)}
+                      onChange={(v) => setVariant(art.id, v)}
+                    />
+                  </div>
+
+                  <div className="mt-4 flex items-center justify-between border-t border-[#121215]/10 px-1 pt-4">
                     <div>
                       <span className="block font-mono-label text-[10px] text-[#5A5852] uppercase">
-                        NORMAL / ORIGINAL
+                        {getVariant(art.id) === 'original' ? 'ORIGINAL PICTURE' : 'NORMAL PICTURE'}
                       </span>
-                      <span className="font-mono-label text-lg font-bold text-[#121215]">
-                        ${art.basePrice} <span className="text-xs font-normal text-[#5A5852]">/ ${art.originalPrice}</span>
+                      <span className="font-mono-label text-xl font-bold text-[#121215]">
+                        ${getVariant(art.id) === 'original' ? art.originalPrice : art.basePrice}
                       </span>
                     </div>
 
@@ -333,7 +349,7 @@ export function ShopView({ initialStyle = 'all' }: { initialStyle?: ArtstyleId |
                       <button
                         type="button"
                         data-agent={`shop-add-${art.slug}`}
-                        onClick={() => addToCart(art)}
+                        onClick={() => addToCart(art, { editionId: getVariant(art.id) })}
                         className="inline-flex items-center gap-1.5 rounded-full bg-[#1F44D8] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#1836B2] active:scale-[0.97]"
                       >
                         <ShoppingBagOpen weight="bold" className="h-4 w-4" />
