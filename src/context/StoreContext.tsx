@@ -99,6 +99,9 @@ function parseUrlToRoute(): RouteView {
     const styleParam = params.get('style') as ArtstyleId | null;
     return { name: 'shop', filterStyle: styleParam || 'all' };
   }
+  if (path === '/product') {
+    return { name: 'product', slug: ART_PRODUCTS[0].slug };
+  }
   if (path.startsWith('/product/')) {
     const slug = path.replace('/product/', '');
     return { name: 'product', slug };

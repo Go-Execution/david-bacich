@@ -63,7 +63,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
     <div data-agent="product-detail-page" className="min-h-[100dvh] bg-[#F6F5F0] pt-28 pb-24 text-[#121215]">
       <div className="mx-auto max-w-[1400px] px-4 md:px-8">
         {/* Breadcrumb Back Navigation */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <button
             type="button"
             data-agent="back-to-shop"
@@ -81,6 +81,58 @@ export function ProductDetailView({ slug }: { slug: string }) {
             PROVENANCE ID: <strong className="text-[#1F44D8]">{product.coaCode}</strong>
           </span>
         </div>
+
+        {/* All 8 Artworks Quick Switcher Strip */}
+        <section
+          aria-label="Switch between all 8 Bacich artworks"
+          data-agent="pdp-artwork-switcher"
+          className="mb-8 rounded-3xl border border-[#121215]/10 bg-white p-3 shadow-xs"
+        >
+          <div className="mb-2.5 flex items-center justify-between px-2">
+            <span className="font-mono-label text-[10px] font-bold tracking-[0.18em] text-[#1F44D8] uppercase">
+              SELECT ARTWORK ({ART_PRODUCTS.length} WORKS · NORMAL $65 / ORIGINAL $150)
+            </span>
+            <span className="hidden font-mono-label text-[10px] text-[#5A5852] uppercase sm:inline">
+              CLICK ANY PIECE TO INSPECT &amp; CUSTOMIZE
+            </span>
+          </div>
+          <div className="flex gap-2.5 overflow-x-auto pb-1">
+            {ART_PRODUCTS.map((item, idx) => {
+              const isActive = item.id === product.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  data-agent={`pdp-switch-${item.slug}`}
+                  onClick={() => {
+                    if (isActive) return;
+                    sfxBoop();
+                    navigate({ name: 'product', slug: item.slug });
+                  }}
+                  className={`flex shrink-0 items-center gap-3 rounded-2xl border p-2 pr-4 text-left transition active:scale-[0.98] ${
+                    isActive
+                      ? 'border-[#1F44D8] bg-[#1F44D8]/8 shadow-xs'
+                      : 'border-[#121215]/10 bg-[#F6F5F0] hover:border-[#121215]/30 hover:bg-white'
+                  }`}
+                >
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="h-12 w-12 shrink-0 rounded-xl object-cover"
+                  />
+                  <div className="min-w-0">
+                    <span className="block font-mono-label text-[10px] font-bold text-[#1F44D8]">
+                      0{idx + 1} · ${item.basePrice} / ${item.originalPrice}
+                    </span>
+                    <span className="block max-w-[140px] truncate font-display text-xs font-bold text-[#121215]">
+                      {item.title}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
 
         {/* Main 2-Column Product Showcase */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">

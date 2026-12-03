@@ -98,7 +98,7 @@ export function Navbar() {
               navigate({ name: 'shop', filterStyle: 'all' });
             }}
             className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#1F44D8] focus-visible:outline-none ${
-              route.name === 'shop' || route.name === 'product'
+              route.name === 'shop'
                 ? 'bg-[#121215] text-white'
                 : 'text-[#121215]/75 hover:bg-[#121215]/6 hover:text-[#121215]'
             }`}
@@ -107,6 +107,22 @@ export function Navbar() {
             <span className="font-mono-label text-[10px] opacity-65">
               {ART_PRODUCTS.length}
             </span>
+          </button>
+
+          <button
+            type="button"
+            data-agent="nav-product-page"
+            onClick={() => {
+              sfxBoop();
+              navigate({ name: 'product', slug: ART_PRODUCTS[0].slug });
+            }}
+            className={`rounded-full px-4 py-2 text-sm font-medium transition duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#1F44D8] focus-visible:outline-none ${
+              route.name === 'product'
+                ? 'bg-[#121215] text-white'
+                : 'text-[#121215]/75 hover:bg-[#121215]/6 hover:text-[#121215]'
+            }`}
+          >
+            Product Page
           </button>
 
           <button
@@ -241,6 +257,16 @@ export function Navbar() {
               className="rounded-2xl px-4 py-3 text-left text-base font-semibold text-[#121215] hover:bg-[#121215]/5"
             >
               Shop All Artworks ({ART_PRODUCTS.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                navigate({ name: 'product', slug: ART_PRODUCTS[0].slug });
+              }}
+              className="rounded-2xl px-4 py-3 text-left text-base font-semibold text-[#121215] hover:bg-[#121215]/5"
+            >
+              Product Page (All 8 Works)
             </button>
             <button
               type="button"

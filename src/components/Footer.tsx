@@ -127,6 +127,15 @@ export function Footer() {
               <li>
                 <button
                   type="button"
+                  onClick={() => navigate({ name: 'product', slug: 'harbor-mooring-26' })}
+                  className="text-[#121215]/85 transition hover:text-[#1F44D8]"
+                >
+                  Product Page
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={openCartDrawer}
                   className="text-[#121215]/85 transition hover:text-[#1F44D8]"
                 >
